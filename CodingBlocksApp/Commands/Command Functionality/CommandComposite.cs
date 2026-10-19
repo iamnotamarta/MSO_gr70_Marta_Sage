@@ -4,7 +4,26 @@ using System.Text;
 
 namespace CodingBlocksApp.Commands.Command_Functionality
 {
-    internal class CommandComposite
+    public abstract class CommandComposite : Command
     {
+        private List<Command> commands = new List<Command>();
+
+        public void Add(Command command)
+        {
+            commands.Add(command);
+        }
+
+        public void Remove(Command command)
+        {
+            commands.Remove(command);
+        }
+
+        public override void Execute()
+        {
+            foreach (Command command in commands)
+            {
+                command.Execute();
+            }
+        }
     }
 }

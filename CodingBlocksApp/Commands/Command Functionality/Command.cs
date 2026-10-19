@@ -2,9 +2,13 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CodingBlocksApp.Commands.Command_Functionality
+public abstract class Command
 {
-    internal class Command
+    public Command ()
     {
+
     }
+
+    public abstract void Execute();
 }
+

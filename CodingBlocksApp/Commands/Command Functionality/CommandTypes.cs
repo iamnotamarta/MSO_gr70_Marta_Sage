@@ -4,7 +4,17 @@ using System.Text;
 
 namespace CodingBlocksApp.Commands.Command_Functionality
 {
-    internal class CommandTypes
+    public class TurnCommand : Command
     {
+    }
+
+    public class MoveCommand : Command
+    {
+
+    }
+
+    public class RepeatCommand : CommandComposite
+    {
+
     }
 }
