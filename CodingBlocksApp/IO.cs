@@ -1,4 +1,5 @@
 ﻿using CodingBlocksApp.Commands;
+using CodingBlocksApp.Output;
 using System;
 using System.ComponentModel.Design;
 using System.Globalization;
@@ -20,7 +21,9 @@ class IO
         }
         else if (action1 == "I")
         {
-
+            Console.WriteLine("Write the path to your file");
+            TxtInput txtInput = new TxtInput();
+            commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine()));
         }
         else
         {

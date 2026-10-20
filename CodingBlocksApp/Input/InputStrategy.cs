@@ -4,7 +4,8 @@ using System.Text;
 
 namespace CodingBlocksApp.Output
 {
-    internal class TxtOutput
+    public abstract class InputStrategy
     {
+        public abstract List<string> ReadInput(string path);
     }
 }
