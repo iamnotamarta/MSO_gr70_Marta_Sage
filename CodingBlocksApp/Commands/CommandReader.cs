@@ -10,5 +10,21 @@ public class CommandReader
     {
 
     }
+
+    public void AddCommand(Command command)
+    {
+        commands.Add(command);
+    }
+
+    public void GetTemplate()
+    {
+        ProgramTemplates templates = new ProgramTemplates();
+        commands = templates.GetRandomTemplate();
+    }
+
+    public void ExecuteCommands(List<Command> commandList)
+    {
+
+    }
 }
 

@@ -1,19 +1,22 @@
-﻿using System;
+﻿using CodingBlocksApp.Commands;
+using System;
 using System.ComponentModel.Design;
 using System.Globalization;
 
 class IO
 {
-    private List<Command> commands = new List<Command>();
+    //private List<Command> commands = new List<Command>();
 
     static void Main()
     {
+        CommandReader commandReader = new CommandReader();
+
         Console.WriteLine("Select a random example program (S) or import from a text file (I)");
         string action1 = Console.ReadLine();
 
         if (action1 == "S")
         {
-            
+            commandReader.GetTemplate();
         }
         else if (action1 == "I")
         {
