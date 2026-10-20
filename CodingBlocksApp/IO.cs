@@ -1,45 +1,51 @@
 ﻿using System;
 using System.ComponentModel.Design;
 using System.Globalization;
+using System.Drawing;
 
-class IO
+namespace CodingBlocksApp
 {
-    private List<Command> commands = new List<Command>();
-
-    static void Main()
+    class IO
     {
-        Console.WriteLine("Select a random example program (S) or import from a text file (I)");
-        string action1 = Console.ReadLine();
+        private List<Command> commands = new List<Command>();
+        World world = new World(new Point(0, 0), 5, 5);
 
-        if (action1 == "S")
+        static void Main()
         {
-            
-        }
-        else if (action1 == "I")
-        {
+            Console.WriteLine("Select a random example program (S) or import from a text file (I)");
+            string action1 = Console.ReadLine();
 
-        }
-        else
-        {
-            Console.WriteLine("Invalid input; Please try again.");
-            return;
-        }
+            if (action1 == "S")
+            {
 
-        Console.WriteLine("Execute (X) or calculate metrics (M)");
-        string action2 = Console.ReadLine();
+            }
+            else if (action1 == "I")
+            {
 
-        if (action2 == "X")
-        {
+            }
+            else
+            {
+                Console.WriteLine("Invalid input; Please try again.");
+                return;
+            }
 
-        }
-        else if (action2 == "M")
-        {
+            Console.WriteLine("Execute (X) or calculate metrics (M)");
+            string action2 = Console.ReadLine();
 
-        }
-        else
-        {
-            Console.WriteLine("Invalid input; Please try again.");
-            return;
+            if (action2 == "X")
+            {
+
+            }
+            else if (action2 == "M")
+            {
+
+            }
+            else
+            {
+                Console.WriteLine("Invalid input; Please try again.");
+                return;
+            }
+
         }
     }
 }

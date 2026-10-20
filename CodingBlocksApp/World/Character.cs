@@ -4,14 +4,14 @@ using System.Text;
 using System.Numerics;
 using System.Drawing;
 
-namespace CodingBlocksApp.World
+namespace CodingBlocksApp
 {
     class Character
     {
         Point Position;
         Facing Orientation;
 
-        Character(Point position, Facing orientation)
+        public Character(Point position, Facing orientation)
         {
             Position = position;
             Orientation = orientation;
