@@ -50,8 +50,9 @@ public class CommandReader
                     {
                         RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
 
-                        i++;
-                        InterpretRepeat(repeat, list, i, 2);
+                        i = InterpretRepeat(repeat, list, i + 1, 4);
+
+                        commands.Add(repeat);
 
                     
                     } break;
@@ -60,11 +61,11 @@ public class CommandReader
         }
     }
 
-    public void InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
+    public int InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
     {
         int i = index;
 
-        while (list[i].Length - depth >= list[i].Trim(' ').Length)
+        while (list[i].Length - depth >= list[i].Trim(' ').Length && i < list.Count)
         {
 
             string[] words = list[i].Trim(' ').Split(' ');
@@ -89,19 +90,22 @@ public class CommandReader
                     {
                         RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
 
-                        i++;
-                        InterpretRepeat(repeat, list, i, depth + 2);
+                        i = InterpretRepeat(repeat, list, i + 1, depth + 4);
 
-
+                        command.Add(repeat);
                     }
                     break;
                 default:
                     { }
                     break;
 
-                    i++;
+                 
             }
+
+            i++;
         }
+
+        return i;
     }
 
     public void ExecuteCommands()

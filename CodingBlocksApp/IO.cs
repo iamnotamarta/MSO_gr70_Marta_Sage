@@ -23,7 +23,7 @@ class IO
         {
             Console.WriteLine("Write the path to your file");
             TxtInput txtInput = new TxtInput();
-            commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine()));
+            commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine().Trim('"')));
         }
         else
         {

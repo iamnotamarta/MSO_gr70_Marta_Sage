@@ -6,7 +6,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
 {
     public abstract class CommandComposite : Command
     {
-        private List<Command> commands = new List<Command>();
+        protected List<Command> commands = new List<Command>();
 
         public void Add(Command command)
         {
