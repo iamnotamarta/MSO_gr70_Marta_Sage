@@ -4,7 +4,23 @@ using System.Text;
 
 namespace CodingBlocksApp.World
 {
-    internal class Grid
+    class Grid
     {
+        int Width;
+        int Height;
+
+        Grid(int width, int height)
+        {
+            Width = width;
+            Height = height;
+        }
+        void SetGridDimensions(int width, int height)
+        {
+            Width = width;
+            Height = height;
+        }
+
+        
+
     }
 }
