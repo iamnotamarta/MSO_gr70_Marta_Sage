@@ -57,15 +57,27 @@ public class ProgramTemplates
     
     public List<Command> GetRandomTemplate()
     {
-        int selection = random.Next(2);
+        int selection = random.Next(3);
 
         switch (selection)
         {
-            case 0: { return easyTemplate; } 
-            case 1: { CreateMediumTemplate();
-                      return mediumTemplate; }
-            default: { CreateHardTemplate(); 
-                       return hardTemplate; }
+            case 0: 
+                {
+                    Console.WriteLine("Easy template selected!");
+                    return easyTemplate; 
+                } 
+            case 1: 
+                {
+                    Console.WriteLine("Medium template selected!");
+                    CreateMediumTemplate();
+                    return mediumTemplate; 
+                }
+            default: 
+                {
+                    Console.WriteLine("Advanced template selected!");
+                    CreateHardTemplate(); 
+                    return hardTemplate; 
+                }
         }
     }
 }

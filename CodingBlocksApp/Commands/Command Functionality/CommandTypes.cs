@@ -41,5 +41,20 @@ namespace CodingBlocksApp.Commands.Command_Functionality
         {
             num = number;
         }
+
+        public int RepeatsInList()
+        {
+            int num = 0;
+
+            foreach (Command command in commands)
+            {
+                if (command is RepeatCommand repeat)
+                {
+                    num += 1 + repeat.RepeatsInList();
+                }
+            }
+
+            return num;
+        }
     }
 }

@@ -18,6 +18,46 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             commands.Remove(command);
         }
 
+        public int Length()
+        {
+            int num = 0;
+            
+            foreach (Command command in commands)
+            {
+                if (command is CommandComposite comp)
+                {
+                    num += 1 + comp.Length();
+                }
+                else
+                {
+                    num++;
+                }
+            }
+
+            return num;
+        }
+
+        public int Nesting()
+        {
+            int num = 0;
+            int max = 0;
+
+            foreach (Command command in commands)
+            {
+                if (command is CommandComposite comp)
+                {
+                    num += 1 + comp.Nesting();
+
+                    if (num > max) 
+                    { 
+                        max = num; 
+                    }
+                }
+            }
+
+            return max;
+        }
+
         public override void Execute()
         {
             foreach (Command command in commands)

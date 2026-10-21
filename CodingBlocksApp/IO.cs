@@ -21,7 +21,7 @@ class IO
         }
         else if (action1 == "I")
         {
-            Console.WriteLine("Write the path to your file");
+            Console.WriteLine("Write the path to your file, e.g. \"Txt Files/1.txt\"");
             TxtInput txtInput = new TxtInput();
             commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine().Trim('"')));
         }
@@ -40,7 +40,12 @@ class IO
         }
         else if (action2 == "M")
         {
+            int[] metrics = commandReader.GetMetrics();
 
+            Console.WriteLine("These are the metrics of the program:");
+            Console.WriteLine("Number of commands: " + metrics[0]);
+            Console.WriteLine("Mumber of repeats: " + metrics[1]);
+            Console.WriteLine("Maximum number of nesting: " + metrics[2]);
         }
         else
         {

@@ -1,4 +1,5 @@
-﻿using CodingBlocksApp.Commands.Command_Functionality;
+﻿using CodingBlocksApp.Commands;
+using CodingBlocksApp.Commands.Command_Functionality;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -6,6 +7,8 @@ using System.Text;
 public class CommandReader
 {
     private List<Command> commands = new List<Command>();
+
+    private Metrics metrics = new Metrics();
 
     public CommandReader()
     {
@@ -110,6 +113,11 @@ public class CommandReader
         {
             command.Execute();
         }
+    }
+
+    public int[] GetMetrics()
+    {
+        return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
     }
 }
 
