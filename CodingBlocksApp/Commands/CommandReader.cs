@@ -2,13 +2,15 @@
 using System.Collections.Generic;
 using System.Text;
 
-public class CommandReader
+namespace CodingBlocksApp
 {
-    private List<Command> commands = new List<Command>();
-
-    public CommandReader()
+    public class CommandReader
     {
+        private List<Command> commands = new List<Command>();
 
+        public CommandReader()
+        {
+
+        }
     }
 }
-

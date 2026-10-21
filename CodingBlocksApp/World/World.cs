@@ -6,7 +6,7 @@ using System.Drawing;
 
 namespace CodingBlocksApp
 {
-    internal class World
+    public class World
     {
         Character character;
         Grid grid;

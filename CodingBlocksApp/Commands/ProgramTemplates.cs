@@ -3,16 +3,18 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-public enum Template
+namespace CodingBlocksApp
 {
-    EASY,
-    MEDIUM,
-    ADVANCED
-}
+    public enum Template
+    {
+        EASY,
+        MEDIUM,
+        ADVANCED
+    }
 
-public class ProgramTemplates
-{
-    public List<Command> easyTemplate = new List<Command> { new MoveCommand(10), 
+    public class ProgramTemplates
+    {
+        public List<Command> easyTemplate = new List<Command> { new MoveCommand(10),
                                                             new TurnCommand(false),
                                                             new MoveCommand(10),
                                                             new TurnCommand(false),
@@ -21,9 +23,10 @@ public class ProgramTemplates
                                                             new MoveCommand(10),
                                                             new TurnCommand(false)};
 
-    
-    public void GetRandomTemplate()
-    {
 
+        public void GetRandomTemplate()
+        {
+
+        }
     }
 }
