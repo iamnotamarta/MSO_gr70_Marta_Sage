@@ -106,7 +106,10 @@ public class CommandReader
 
     public void ExecuteCommands()
     {
-
+        foreach (Command command in commands)
+        {
+            command.Execute();
+        }
     }
 }
 

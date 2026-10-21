@@ -36,7 +36,7 @@ class IO
 
         if (action2 == "X")
         {
-
+            commandReader.ExecuteCommands();
         }
         else if (action2 == "M")
         {
