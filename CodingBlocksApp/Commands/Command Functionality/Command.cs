@@ -11,7 +11,7 @@ namespace CodingBlocksApp
 
         }
 
-        public abstract void Execute();
+        public abstract void Execute(World world);
     }
 
 }

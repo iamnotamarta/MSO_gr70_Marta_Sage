@@ -8,8 +8,8 @@ namespace CodingBlocksApp
 {
     class Character
     {
-        Point Position;
-        Facing Orientation;
+        public Point Position;
+        public Facing Orientation;
 
         public Character(Point position, Facing orientation)
         {
@@ -17,39 +17,39 @@ namespace CodingBlocksApp
             Orientation = orientation;
         }
 
-        void Move(int steps)
+        public void Move(int steps)
         {
             switch (Orientation)
             {
-                case (Facing.NORTH):
+                case (Facing.north):
                     Position.Y -= steps; break;
-                case (Facing.EAST):
+                case (Facing.east):
                     Position.X += steps; break;
-                case (Facing.SOUTH):
+                case (Facing.south):
                     Position.Y += steps; break;
-                case (Facing.WEST):
+                case (Facing.west):
                     Position.X -= steps; break;
                 default:
                     break;
             }
         }
 
-        void Turn(bool turnLeft)
+        public void Turn(bool turnLeft)
         {
             if (turnLeft)
             {
-                if (Orientation != Facing.NORTH)
+                if (Orientation != Facing.north)
                     Orientation -= 1;
                 else
-                    Orientation = Facing.WEST;
+                    Orientation = Facing.west;
                 return;
             }
             else
             {
-                if (Orientation != Facing.WEST)
+                if (Orientation != Facing.west)
                     Orientation += 1;
                 else
-                    Orientation = Facing.NORTH;
+                    Orientation = Facing.north;
                 return;
             }
            
@@ -59,7 +59,7 @@ namespace CodingBlocksApp
 
     enum Facing 
     { 
-        NORTH, EAST, SOUTH, WEST
+        north, east, south, west
     }
 
 

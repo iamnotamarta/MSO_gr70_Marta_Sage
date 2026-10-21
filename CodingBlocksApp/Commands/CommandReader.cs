@@ -5,122 +5,126 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-public class CommandReader
+namespace CodingBlocksApp
 {
-    private List<Command> commands = new List<Command>();
 
-    private Metrics metrics = new Metrics();
-
-    public CommandReader()
+    public class CommandReader
     {
+        private List<Command> commands = new List<Command>();
 
-    }
+        private Metrics metrics = new Metrics();
 
-    public void AddCommand(Command command)
-    {
-        commands.Add(command);
-    }
-
-    public void GetTemplate()
-    {
-        ProgramTemplates templates = new ProgramTemplates();
-        commands = templates.GetRandomTemplate();
-    }
-
-    public void ConvertStrings(List<string> list)
-    {
-        for (int i = 0; i < list.Count; i++)
+        public CommandReader()
         {
-            string[] words = list[i].Split(' ');
 
+        }
 
-            switch (words[0])
+        public void AddCommand(Command command)
+        {
+            commands.Add(command);
+        }
+
+        public void GetTemplate()
+        {
+            ProgramTemplates templates = new ProgramTemplates();
+            commands = templates.GetRandomTemplate();
+        }
+
+        public void ConvertStrings(List<string> list)
+        {
+            for (int i = 0; i < list.Count; i++)
             {
-                case "Move": { commands.Add(new MoveCommand(int.Parse(words[1]))); } break;
-                case "Turn":
-                    {
-                        if (words[1] == "left")
+                string[] words = list[i].Split(' ');
+
+
+                switch (words[0])
+                {
+                    case "Move": { commands.Add(new MoveCommand(int.Parse(words[1]))); } break;
+                    case "Turn":
                         {
-                            commands.Add(new TurnCommand(true));
+                            if (words[1] == "left")
+                            {
+                                commands.Add(new TurnCommand(true));
+                            }
+                            else
+                            {
+                                commands.Add(new TurnCommand(false));
+                            }
                         }
-                        else
+                        break;
+                    case "Repeat":
                         {
-                            commands.Add(new TurnCommand(false));
+                            RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
+
+                            i = InterpretRepeat(repeat, list, i, 4);
+
+                            commands.Add(repeat);
+
+
                         }
-                    }
-                    break;
-                case "Repeat":
-                    {
-                        RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
-
-                        i = InterpretRepeat(repeat, list, i, 4);
-
-                        commands.Add(repeat);
-
-
-                    }
-                    break;
-                default: { } break;
+                        break;
+                    default: { } break;
+                }
             }
         }
-    }
 
-    public int InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
-    {
-        int i = index + 1;
-
-        while (list[i].Length - depth >= list[i].Trim(' ').Length && i < list.Count)
+        public int InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
         {
+            int i = index + 1;
 
-            string[] words = list[i].Trim(' ').Split(' ');
-
-
-            switch (words[0])
+            while (list[i].Length - depth >= list[i].Trim(' ').Length && i < list.Count)
             {
-                case "Move": { command.Add(new MoveCommand(int.Parse(words[1]))); } break;
-                case "Turn":
-                    {
-                        if (words[1] == "left")
-                        {
-                            command.Add(new TurnCommand(true));
-                        }
-                        else
-                        {
-                            command.Add(new TurnCommand(false));
-                        }
-                    }
-                    break;
-                case "Repeat":
-                    {
-                        RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
 
-                        i = InterpretRepeat(repeat, list, i + 1, depth + 4);
+                string[] words = list[i].Trim(' ').Split(' ');
 
-                        command.Add(repeat);
-                    }
-                    break;
-                default:
-                    { }
-                    break;
+
+                switch (words[0])
+                {
+                    case "Move": { command.Add(new MoveCommand(int.Parse(words[1]))); } break;
+                    case "Turn":
+                        {
+                            if (words[1] == "left")
+                            {
+                                command.Add(new TurnCommand(true));
+                            }
+                            else
+                            {
+                                command.Add(new TurnCommand(false));
+                            }
+                        }
+                        break;
+                    case "Repeat":
+                        {
+                            RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
+
+                            i = InterpretRepeat(repeat, list, i + 1, depth + 4);
+
+                            command.Add(repeat);
+                        }
+                        break;
+                    default:
+                        { }
+                        break;
+                }
+
+                i++;
             }
 
-            i++;
+            return i - 1;
         }
 
-        return i - 1;
-    }
-
-    public void ExecuteCommands()
-    {
-        foreach (Command command in commands)
+        public void ExecuteCommands(World world)
         {
-            command.Execute();
+            foreach (Command command in commands)
+            {
+                command.Execute(world);
+            }
         }
-    }
 
-    public int[] GetMetrics()
-    {
-        return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
+        public int[] GetMetrics()
+        {
+            return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
+        }
     }
 }
 

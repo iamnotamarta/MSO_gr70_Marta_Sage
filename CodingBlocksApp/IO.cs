@@ -2,55 +2,60 @@
 using CodingBlocksApp.Output;
 using System;
 using System.ComponentModel.Design;
+using System.Drawing;
 using System.Globalization;
 
-class IO
+namespace CodingBlocksApp
 {
-    //private List<Command> commands = new List<Command>();
-
-    static void Main()
+    class IO
     {
-        CommandReader commandReader = new CommandReader();
 
-        Console.WriteLine("Select a random example program (S) or import from a text file (I)");
-        string action1 = Console.ReadLine();
+        static void Main()
+        {
+            CommandReader commandReader = new CommandReader();
+            World world = new World(new Point(0, 0), 10, 10);
 
-        if (action1 == "S")
-        {
-            commandReader.GetTemplate();
-        }
-        else if (action1 == "I")
-        {
-            Console.WriteLine("Write the path to your file, e.g. \"Txt Files/1.txt\"");
-            TxtInput txtInput = new TxtInput();
-            commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine().Trim('"')));
-        }
-        else
-        {
-            Console.WriteLine("Invalid input; Please try again.");
-            return;
-        }
+            Console.WriteLine("Select a random example program (S) or import from a text file (I)");
+            string action1 = Console.ReadLine();
 
-        Console.WriteLine("Execute (X) or calculate metrics (M)");
-        string action2 = Console.ReadLine();
+            if (action1 == "S")
+            {
+                commandReader.GetTemplate();
+            }
+            else if (action1 == "I")
+            {
+                Console.WriteLine("Write the path to your file, e.g. \"Txt Files/1.txt\"");
+                TxtInput txtInput = new TxtInput();
+                commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine().Trim('"')));
+            }
+            else
+            {
+                Console.WriteLine("Invalid input; Please try again.");
+                return;
+            }
 
-        if (action2 == "X")
-        {
-            commandReader.ExecuteCommands();
-        }
-        else if (action2 == "M")
-        {
-            int[] metrics = commandReader.GetMetrics();
+            Console.WriteLine("Execute (X) or calculate metrics (M)");
+            string action2 = Console.ReadLine();
 
-            Console.WriteLine("These are the metrics of the program:");
-            Console.WriteLine("Number of commands: " + metrics[0]);
-            Console.WriteLine("Mumber of repeats: " + metrics[1]);
-            Console.WriteLine("Maximum number of nesting: " + metrics[2]);
-        }
-        else
-        {
-            Console.WriteLine("Invalid input; Please try again.");
-            return;
+            if (action2 == "X")
+            {
+                commandReader.ExecuteCommands(world);
+                world.SaveEndstate();
+            }
+            else if (action2 == "M")
+            {
+                int[] metrics = commandReader.GetMetrics();
+
+                Console.WriteLine("These are the metrics of the program:");
+                Console.WriteLine("Number of commands: " + metrics[0]);
+                Console.WriteLine("Mumber of repeats: " + metrics[1]);
+                Console.WriteLine("Maximum number of nesting: " + metrics[2]);
+            }
+            else
+            {
+                Console.WriteLine("Invalid input; Please try again.");
+                return;
+            }
         }
     }
 }

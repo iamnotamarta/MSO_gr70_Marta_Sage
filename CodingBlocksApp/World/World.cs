@@ -8,14 +8,38 @@ namespace CodingBlocksApp
 {
     public class World
     {
-        Character character;
-        Grid grid;
+        private Character character;
+        private Grid grid;
+
+        private CommandOutput output = new CommandOutput();
 
         public World(Point startPoint, int gridWidth, int gridHeight)
         {
-            character = new Character(startPoint, Facing.EAST);
+            character = new Character(startPoint, Facing.east);
             grid = new Grid(gridWidth, gridHeight);
         }
 
+        public void MoveCharacter(int steps)
+        {
+            character.Move(steps);
+
+            output.AddMove(steps);
+        }
+
+        public void TurnCharacter(bool turnLeft)
+        {
+            character.Turn(turnLeft);
+
+            output.AddTurn(turnLeft);
+        }
+
+        public void SaveEndstate()
+        {
+            string facing = character.Orientation.ToString();
+
+            output.RegisterEndState(character.Position, facing);
+            
+            output.WriteOutput();
+        }
     }
 }

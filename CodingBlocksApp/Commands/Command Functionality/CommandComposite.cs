@@ -58,11 +58,11 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return max;
         }
 
-        public override void Execute()
+        public override void Execute(World world)
         {
             foreach (Command command in commands)
             {
-                command.Execute();
+                command.Execute(world);
             }
         }
     }
