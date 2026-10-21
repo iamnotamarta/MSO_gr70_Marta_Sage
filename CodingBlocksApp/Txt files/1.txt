@@ -2,4 +2,5 @@ Move 10
 Repeat 3 times
     Move 2
     Turn right
+Turn left
 Move 3

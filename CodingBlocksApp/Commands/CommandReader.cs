@@ -25,8 +25,6 @@ public class CommandReader
 
     public void ConvertStrings(List<string> list)
     {
-        //int depth = 0;
-
         for (int i = 0; i < list.Count; i++)
         {
             string[] words = list[i].Split(' ');
@@ -50,7 +48,7 @@ public class CommandReader
                     {
                         RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
 
-                        i = InterpretRepeat(repeat, list, i + 1, 4);
+                        i = InterpretRepeat(repeat, list, i, 4);
 
                         commands.Add(repeat);
 
@@ -63,7 +61,7 @@ public class CommandReader
 
     public int InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
     {
-        int i = index;
+        int i = index + 1;
 
         while (list[i].Length - depth >= list[i].Trim(' ').Length && i < list.Count)
         {
@@ -98,14 +96,12 @@ public class CommandReader
                 default:
                     { }
                     break;
-
-                 
             }
 
             i++;
         }
 
-        return i;
+        return i - 1;
     }
 
     public void ExecuteCommands()
