@@ -3,8 +3,9 @@ using CodingBlocksApp.Output;
 using System;
 using System.ComponentModel.Design;
 using System.Globalization;
+using System.Drawing;
 
-class IO
+namespace CodingBlocksApp
 {
     //private List<Command> commands = new List<Command>();
 
@@ -31,8 +32,9 @@ class IO
             return;
         }
 
-        Console.WriteLine("Execute (X) or calculate metrics (M)");
-        string action2 = Console.ReadLine();
+            }
+            else if (action1 == "I")
+            {
 
         if (action2 == "X")
         {

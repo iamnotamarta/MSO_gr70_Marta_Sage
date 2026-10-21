@@ -3,12 +3,14 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-public enum Template
+namespace CodingBlocksApp
 {
-    EASY,
-    MEDIUM,
-    ADVANCED
-}
+    public enum Template
+    {
+        EASY,
+        MEDIUM,
+        ADVANCED
+    }
 
 public class ProgramTemplates
 {

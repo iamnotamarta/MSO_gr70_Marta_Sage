@@ -2,9 +2,25 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CodingBlocksApp.World
+namespace CodingBlocksApp
 {
-    internal class Grid
+    class Grid
     {
+        int Width;
+        int Height;
+
+        public Grid(int width, int height)
+        {
+            Width = width;
+            Height = height;
+        }
+        void SetGridDimensions(int width, int height)
+        {
+            Width = width;
+            Height = height;
+        }
+
+        
+
     }
 }

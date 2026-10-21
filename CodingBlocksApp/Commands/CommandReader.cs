@@ -4,15 +4,16 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-public class CommandReader
+namespace CodingBlocksApp
 {
-    private List<Command> commands = new List<Command>();
-
-    private Metrics metrics = new Metrics();
-
-    public CommandReader()
+    public class CommandReader
     {
+        private List<Command> commands = new List<Command>();
 
+        public CommandReader()
+        {
+
+        }
     }
 
     public void AddCommand(Command command)
@@ -120,4 +121,3 @@ public class CommandReader
         return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
     }
 }
-
