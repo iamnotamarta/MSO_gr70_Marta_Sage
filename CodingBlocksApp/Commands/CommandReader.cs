@@ -1,19 +1,19 @@
-﻿using CodingBlocksApp.Commands;
+﻿using CodingBlocksApp;
+using CodingBlocksApp.Commands;
 using CodingBlocksApp.Commands.Command_Functionality;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace CodingBlocksApp
+public class CommandReader
 {
-    public class CommandReader
+    private List<Command> commands = new List<Command>();
+
+    private Metrics metrics = new Metrics();
+
+    public CommandReader()
     {
-        private List<Command> commands = new List<Command>();
 
-        public CommandReader()
-        {
-
-        }
     }
 
     public void AddCommand(Command command)
@@ -37,8 +37,8 @@ namespace CodingBlocksApp
             switch (words[0])
             {
                 case "Move": { commands.Add(new MoveCommand(int.Parse(words[1]))); } break;
-                case "Turn": 
-                    { 
+                case "Turn":
+                    {
                         if (words[1] == "left")
                         {
                             commands.Add(new TurnCommand(true));
@@ -47,8 +47,9 @@ namespace CodingBlocksApp
                         {
                             commands.Add(new TurnCommand(false));
                         }
-                    } break;
-                case "Repeat": 
+                    }
+                    break;
+                case "Repeat":
                     {
                         RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
 
@@ -56,8 +57,9 @@ namespace CodingBlocksApp
 
                         commands.Add(repeat);
 
-                    
-                    } break;
+
+                    }
+                    break;
                 default: { } break;
             }
         }
@@ -121,3 +123,4 @@ namespace CodingBlocksApp
         return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
     }
 }
+
