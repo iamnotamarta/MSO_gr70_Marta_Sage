@@ -60,7 +60,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return max;
         }
 
-        public void Execute(World world)
+        public virtual void Execute(World world)
         {
             foreach (Command command in commands)
             {

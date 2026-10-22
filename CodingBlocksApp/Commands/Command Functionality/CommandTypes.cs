@@ -57,7 +57,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return amount;
         }
 
-        public void Execute(World world)
+        public override void Execute(World world)
         {
             for (int i = 0; i < num; i++ )
             {
