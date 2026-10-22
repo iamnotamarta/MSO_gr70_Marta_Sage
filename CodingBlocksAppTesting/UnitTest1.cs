@@ -21,6 +21,19 @@ namespace CodingBlocksAppTesting
         }
 
         [Fact]
+        public void UnsupportedCommandError()
+        {
+            List<string> input = new List<string> { "baba" };
+
+            CommandExecutor executor = new CommandExecutor();
+            CommandParser parser = new CommandParser(executor);
+
+            Action action = () => parser.ConvertStrings(input);
+
+            Assert.Throws<NotSupportedException>(action);
+        }
+
+        [Fact]
         public void MoveCharacter()
         {
             World world = new World(new Point(0, 0), 10, 10);

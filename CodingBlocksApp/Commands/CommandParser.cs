@@ -50,7 +50,10 @@ namespace CodingBlocksApp
 
                         }
                         break;
-                    default: { } break;
+                    default: 
+                        {
+                            throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!");
+                        } break;
                 }
             }
         }

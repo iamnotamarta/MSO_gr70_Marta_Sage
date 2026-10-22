@@ -27,10 +27,8 @@ namespace CodingBlocksApp
                     Position.X += steps; break;
                 case (Facing.south):
                     Position.Y += steps; break;
-                case (Facing.west):
-                    Position.X -= steps; break;
                 default:
-                    break;
+                    Position.X -= steps; break;
             }
         }
 
