@@ -24,7 +24,7 @@ namespace CodingBlocksApp
             }
             else if (action1 == "I")
             {
-                Console.WriteLine("Write the path to your file, e.g. \"Txt Files/1.txt\"");
+                Console.WriteLine("Write the path to your file, e.g. \"Txt files/1.txt\"");
                 TxtInput txtInput = new TxtInput();
                 commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine().Trim('"')));
             }

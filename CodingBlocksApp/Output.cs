@@ -31,7 +31,7 @@ namespace CodingBlocksApp
 
         public void RegisterEndState(Point point, string direction)
         {
-            endState = "End state (" + point.X + " ," + point.Y + ") facing " + direction;
+            endState = "End state (" + point.X + ", " + point.Y + ") facing " + direction;
         }
 
         public void WriteOutput()
@@ -39,7 +39,7 @@ namespace CodingBlocksApp
             int i = 0;
             while(i < actions.Count - 1)
             {
-                output += actions[i] + " ,";
+                output += actions[i] + ", ";
                 i++;
             }
 

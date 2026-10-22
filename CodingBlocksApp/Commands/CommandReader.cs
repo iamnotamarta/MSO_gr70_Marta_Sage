@@ -56,7 +56,9 @@ namespace CodingBlocksApp
                         {
                             RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
 
-                            i = InterpretRepeat(repeat, list, i, 4);
+                            InterpretRepeat(repeat, list, i, 4);
+
+                            i += repeat.Length();
 
                             commands.Add(repeat);
 
@@ -68,7 +70,7 @@ namespace CodingBlocksApp
             }
         }
 
-        public int InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
+        public void InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
         {
             int i = index + 1;
 
@@ -97,7 +99,9 @@ namespace CodingBlocksApp
                         {
                             RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
 
-                            i = InterpretRepeat(repeat, list, i + 1, depth + 4);
+                            InterpretRepeat(repeat, list, i + 1, depth + 4);
+
+                            i += repeat.Length();
 
                             command.Add(repeat);
                         }
@@ -109,8 +113,6 @@ namespace CodingBlocksApp
 
                 i++;
             }
-
-            return i - 1;
         }
 
         public void ExecuteCommands(World world)
