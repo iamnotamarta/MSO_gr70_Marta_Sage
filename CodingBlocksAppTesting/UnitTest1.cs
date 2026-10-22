@@ -28,7 +28,7 @@ namespace CodingBlocksAppTesting
             MoveCommand command = new MoveCommand(3);
             command.Execute(world);
 
-            Assert.Equal(world.charPos, new Point(3, 0));
+            Assert.Equal(world._character.Position, new Point(3, 0));
         }
 
         [Theory]
@@ -41,7 +41,7 @@ namespace CodingBlocksAppTesting
             TurnCommand command = new TurnCommand(turnLeft);
             command.Execute(world);
 
-            Assert.Equal(world.charDir, facing);
+            Assert.Equal(world._character.Orientation, facing);
         }
 
         [Fact]
@@ -57,7 +57,7 @@ namespace CodingBlocksAppTesting
 
             reader.ExecuteCommands(world);
 
-            Assert.Equal(world.charPos, new Point(10,5));
+            Assert.Equal(world._character.Position, new Point(10,5));
         }
 
         [Fact]
@@ -71,7 +71,7 @@ namespace CodingBlocksAppTesting
 
             repeat.Execute(world);
 
-            Assert.Equal(world.charPos, new Point(0, 2));
+            Assert.Equal(world._character.Position, new Point(0, 2));
         }
 
 

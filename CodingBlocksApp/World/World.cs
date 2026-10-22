@@ -11,8 +11,7 @@ namespace CodingBlocksApp
         private Character character;
         private Grid grid;
 
-        public Point charPos {  get { return character.Position; } private set; }
-        public Facing charDir { get { return character.Orientation; } private set; }
+        public Character _character { get { return character; } private set; }
 
         private CommandOutput output = new CommandOutput();
 
