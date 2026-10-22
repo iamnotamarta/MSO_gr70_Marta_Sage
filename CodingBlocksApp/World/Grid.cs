@@ -6,8 +6,8 @@ namespace CodingBlocksApp
 {
     class Grid
     {
-        int Width;
-        int Height;
+        private int Width;
+        private int Height;
 
         public Grid(int width, int height)
         {
@@ -19,8 +19,5 @@ namespace CodingBlocksApp
             Width = width;
             Height = height;
         }
-
-        
-
     }
 }

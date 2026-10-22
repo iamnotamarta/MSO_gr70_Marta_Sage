@@ -1,34 +1,19 @@
-﻿using CodingBlocksApp;
-using CodingBlocksApp.Commands;
-using CodingBlocksApp.Commands.Command_Functionality;
+﻿using CodingBlocksApp.Commands.Command_Functionality;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace CodingBlocksApp
 {
-
-    public class CommandReader
+    public class CommandParser
     {
-        private List<Command> commands = new List<Command>();
+        private CommandExecutor executor;
 
-        private Metrics metrics = new Metrics();
-
-        public CommandReader()
+        public CommandParser(CommandExecutor commandExecutor)
         {
-
+            executor = commandExecutor;
         }
 
-        public void AddCommand(Command command)
-        {
-            commands.Add(command);
-        }
-
-        public void GetTemplate()
-        {
-            ProgramTemplates templates = new ProgramTemplates();
-            commands = templates.GetRandomTemplate();
-        }
 
         public void ConvertStrings(List<string> list)
         {
@@ -39,16 +24,16 @@ namespace CodingBlocksApp
 
                 switch (words[0])
                 {
-                    case "Move": { commands.Add(new MoveCommand(int.Parse(words[1]))); } break;
+                    case "Move": { executor.AddCommand(new MoveCommand(int.Parse(words[1]))); } break;
                     case "Turn":
                         {
                             if (words[1] == "left")
                             {
-                                commands.Add(new TurnCommand(true));
+                                executor.AddCommand(new TurnCommand(true));
                             }
                             else
                             {
-                                commands.Add(new TurnCommand(false));
+                                executor.AddCommand(new TurnCommand(false));
                             }
                         }
                         break;
@@ -60,7 +45,7 @@ namespace CodingBlocksApp
 
                             i += repeat.Length();
 
-                            commands.Add(repeat);
+                            executor.AddCommand(repeat);
 
 
                         }
@@ -115,18 +100,5 @@ namespace CodingBlocksApp
             }
         }
 
-        public void ExecuteCommands(World world)
-        {
-            foreach (Command command in commands)
-            {
-                command.Execute(world);
-            }
-        }
-
-        public int[] GetMetrics()
-        {
-            return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
-        }
     }
 }
-

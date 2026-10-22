@@ -11,8 +11,9 @@ namespace CodingBlocksApp
     {
 
         static void Main()
-        {
-            CommandReader commandReader = new CommandReader();
+        { 
+            CommandExecutor executor = new CommandExecutor();
+            CommandParser parser = new CommandParser(executor);
             World world = new World(new Point(0, 0), 10, 10);
 
             Console.WriteLine("Select a random example program (S) or import from a text file (I)");
@@ -20,13 +21,13 @@ namespace CodingBlocksApp
 
             if (action1 == "S")
             {
-                commandReader.GetTemplate();
+                executor.GetTemplate();
             }
             else if (action1 == "I")
             {
                 Console.WriteLine("Write the path to your file, e.g. \"Txt files/1.txt\"");
                 TxtInput txtInput = new TxtInput();
-                commandReader.ConvertStrings(txtInput.ReadInput(Console.ReadLine().Trim('"')));
+                parser.ConvertStrings(txtInput.ReadInput(Console.ReadLine().Trim('"')));
             }
             else
             {
@@ -39,12 +40,12 @@ namespace CodingBlocksApp
 
             if (action2 == "X")
             {
-                commandReader.ExecuteCommands(world);
+                executor.ExecuteCommands(world);
                 world.SaveEndstate();
             }
             else if (action2 == "M")
             {
-                int[] metrics = commandReader.GetMetrics();
+                int[] metrics = executor.GetMetrics();
 
                 Console.WriteLine("These are the metrics of the program:");
                 Console.WriteLine("Number of commands: " + metrics[0]);

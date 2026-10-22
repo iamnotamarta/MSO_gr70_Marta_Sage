@@ -4,14 +4,9 @@ using System.Text;
 
 namespace CodingBlocksApp
 {
-    public abstract class Command
+    public interface Command
     {
-        public Command()
-        {
-
-        }
-
-        public abstract void Execute(World world);
+        public void Execute(World world);
     }
 
 }

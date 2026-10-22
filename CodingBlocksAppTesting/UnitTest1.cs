@@ -47,7 +47,7 @@ namespace CodingBlocksAppTesting
         [Fact]
         public void ExecutingCommandList()
         {
-            CommandReader reader = new CommandReader();
+            CommandExecutor reader = new CommandExecutor();
 
             reader.AddCommand(new MoveCommand(10));
             reader.AddCommand(new TurnCommand(false));

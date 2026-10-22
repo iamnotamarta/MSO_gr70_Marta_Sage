@@ -13,7 +13,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             turnLeft = left;
         }
 
-        public override void Execute(World world)
+        public void Execute(World world)
         {
             world.TurnCharacter(turnLeft);
         }
@@ -27,7 +27,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             steps = amount;
         }
 
-        public override void Execute(World world)
+        public void Execute(World world)
         {
             world.MoveCharacter(steps);
         }
@@ -57,7 +57,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return amount;
         }
 
-        public override void Execute(World world)
+        public void Execute(World world)
         {
             for (int i = 0; i < num; i++ )
             {
