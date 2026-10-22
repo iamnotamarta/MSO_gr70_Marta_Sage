@@ -19,6 +19,16 @@ namespace CodingBlocksApp
             grid = new Grid(gridWidth, gridHeight);
         }
 
+        public Point GetCharacterPosition()
+        {
+            return character.Position;
+        }
+
+        public Facing GetCharacterDirection()
+        {
+            return character.Orientation;
+        }
+        
         public void MoveCharacter(int steps)
         {
             character.Move(steps);

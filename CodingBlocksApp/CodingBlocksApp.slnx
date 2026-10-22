@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../CodingBlocksAppTesting/CodingBlocksAppTesting.csproj" Id="d2fa809f-c54d-4c6b-ab51-caf8a692a360" />
   <Project Path="CodingBlocksApp.csproj" />
 </Solution>

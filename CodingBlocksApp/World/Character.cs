@@ -6,7 +6,7 @@ using System.Drawing;
 
 namespace CodingBlocksApp
 {
-    class Character
+    public class Character
     {
         public Point Position;
         public Facing Orientation;
@@ -57,7 +57,7 @@ namespace CodingBlocksApp
 
     }
 
-    enum Facing 
+    public enum Facing 
     { 
         north, east, south, west
     }
