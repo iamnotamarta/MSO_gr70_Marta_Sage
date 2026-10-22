@@ -5,13 +5,6 @@ using System.Text;
 
 namespace CodingBlocksApp
 {
-    public enum Template
-    {
-        EASY,
-        MEDIUM,
-        ADVANCED
-    }
-
     public class ProgramTemplates
     {
         private Random random = new Random();
