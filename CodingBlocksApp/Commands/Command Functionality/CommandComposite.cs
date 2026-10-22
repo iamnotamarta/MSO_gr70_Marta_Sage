@@ -44,6 +44,8 @@ namespace CodingBlocksApp.Commands.Command_Functionality
 
             foreach (Command command in commands)
             {
+                num = 0;
+
                 if (command is CommandComposite comp)
                 {
                     num += 1 + comp.Nesting();

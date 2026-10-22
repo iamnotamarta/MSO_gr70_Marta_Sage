@@ -1,4 +1,5 @@
 ﻿using CodingBlocksApp;
+using CodingBlocksApp.Commands;
 using CodingBlocksApp.Commands.Command_Functionality;
 using CodingBlocksApp.Output;
 using System.Drawing;
@@ -27,19 +28,145 @@ namespace CodingBlocksAppTesting
             MoveCommand command = new MoveCommand(3);
             command.Execute(world);
 
-            Assert.Equal(world.GetCharacterPosition(), new Point(3, 0));
+            Assert.Equal(world.charPos, new Point(3, 0));
         }
 
-        [Fact]
-        public void TurnCharacterRight()
+        [Theory]
+        [InlineData(true, Facing.north)]
+        [InlineData(false, Facing.south)]
+        public void TurnCharacter(bool turnLeft, Facing facing)
         {
             World world = new World(new Point(0, 0), 10, 10);
 
-            TurnCommand command = new TurnCommand(false);
+            TurnCommand command = new TurnCommand(turnLeft);
             command.Execute(world);
 
-            Assert.Equal(world.GetCharacterDirection(), Facing.south);
+            Assert.Equal(world.charDir, facing);
         }
 
+        [Fact]
+        public void ExecutingCommandList()
+        {
+            CommandReader reader = new CommandReader();
+
+            reader.AddCommand(new MoveCommand(10));
+            reader.AddCommand(new TurnCommand(false));
+            reader.AddCommand(new MoveCommand(5));
+
+            World world = new World(new Point(0, 0), 10, 10);
+
+            reader.ExecuteCommands(world);
+
+            Assert.Equal(world.charPos, new Point(10,5));
+        }
+
+        [Fact]
+        public void ExecutingRepeat()
+        {
+            World world = new World(new Point(0, 0), 10, 10);
+
+            RepeatCommand repeat = new RepeatCommand(3);
+            repeat.Add(new MoveCommand(2));
+            repeat.Add(new TurnCommand(false));
+
+            repeat.Execute(world);
+
+            Assert.Equal(world.charPos, new Point(0, 2));
+        }
+
+
+        [Fact]
+        public void NumberOfCommandsMetric()
+        {
+            List<Command> commands = new List<Command>();
+
+            commands.Add(new MoveCommand(1));
+            commands.Add(new TurnCommand(false));
+            commands.Add(new MoveCommand(2));
+
+            RepeatCommand repeat = new RepeatCommand(3);
+            repeat.Add(new MoveCommand(2));
+            repeat.Add(new TurnCommand(true));
+
+            commands.Add(repeat);
+
+            Metrics metrics = new Metrics();
+
+            Assert.Equal(metrics.GetNumCommands(commands), 6);
+        }
+
+        [Fact]
+        public void NumberOfRepeatsMetric()
+        {
+            List<Command> commands = new List<Command>();
+
+            commands.Add(new MoveCommand(3));
+
+            RepeatCommand repeat1 = new RepeatCommand(2);
+
+            repeat1.Add(new MoveCommand(1));
+            repeat1.Add(new TurnCommand(false));
+
+            RepeatCommand repeat2 = new RepeatCommand(3);
+
+            repeat2.Add(new MoveCommand(2));
+
+            repeat1.Add(repeat2);
+
+            commands.Add(repeat1);
+
+            RepeatCommand repeat3 = new RepeatCommand(2);
+
+            repeat3.Add(new MoveCommand(1));
+
+            commands.Add(repeat3);
+
+            Metrics metrics = new Metrics();
+
+            Assert.Equal(metrics.GetNumRepeats(commands), 3);
+        }
+
+        [Fact]
+        public void MaxNestingMetric()
+        {
+            List<Command> commands = new List<Command>();
+
+            commands.Add(new MoveCommand(3));
+
+            RepeatCommand repeat1 = new RepeatCommand(2);
+
+            repeat1.Add(new MoveCommand(1));
+            repeat1.Add(new TurnCommand(false));
+
+            RepeatCommand repeat2 = new RepeatCommand(3);
+
+            repeat2.Add(new MoveCommand(2));
+
+            RepeatCommand repeat3 = new RepeatCommand(2);
+
+            repeat3.Add(new MoveCommand(1));
+
+            repeat2.Add(repeat3);
+
+            repeat1.Add(repeat2);
+
+            commands.Add(repeat1);
+
+            RepeatCommand repeat4 = new RepeatCommand(2);
+
+            repeat4.Add(new MoveCommand(1));
+
+            RepeatCommand repeat5 = new RepeatCommand(2);
+
+            repeat5.Add(new MoveCommand(2));
+
+            repeat4.Add(repeat5);
+
+            commands.Add(repeat4);
+
+            Metrics metrics = new Metrics();
+
+            Assert.Equal(metrics.GetMaxNesting(commands), 3);
+        }
     }
 }

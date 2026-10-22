@@ -11,6 +11,9 @@ namespace CodingBlocksApp
         private Character character;
         private Grid grid;
 
+        public Point charPos {  get { return character.Position; } private set; }
+        public Facing charDir { get { return character.Orientation; } private set; }
+
         private CommandOutput output = new CommandOutput();
 
         public World(Point startPoint, int gridWidth, int gridHeight)
@@ -19,16 +22,6 @@ namespace CodingBlocksApp
             grid = new Grid(gridWidth, gridHeight);
         }
 
-        public Point GetCharacterPosition()
-        {
-            return character.Position;
-        }
-
-        public Facing GetCharacterDirection()
-        {
-            return character.Orientation;
-        }
-        
         public void MoveCharacter(int steps)
         {
             character.Move(steps);

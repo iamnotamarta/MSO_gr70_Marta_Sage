@@ -50,7 +50,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             {
                 if (command is RepeatCommand repeat)
                 {
-                    num += 1 + repeat.RepeatsInList();
+                    amount += 1 + repeat.RepeatsInList();
                 }
             }
 

@@ -44,16 +44,24 @@ namespace CodingBlocksApp.Commands
         public int GetMaxNesting(List<Command> commands)
         {
             int num = 0;
+            int max = 0;
 
             foreach (Command command in commands)
             {
+                num = 0;
+
                 if (command is CommandComposite comp)
                 {
                     num += 1 + comp.Nesting();
+
+                    if (num > max)
+                    {
+                        max = num;
+                    }
                 }
             }
 
-            return num;
+            return max;
         }
     }
 }
