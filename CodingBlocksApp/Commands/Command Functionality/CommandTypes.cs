@@ -37,9 +37,11 @@ namespace CodingBlocksApp.Commands.Command_Functionality
     public class RepeatCommand : CommandComposite
     {
         private int num;
-        public RepeatCommand(int number)
+        public RepeatCommand(int number, List<Command> commandList)
         {
             num = number;
+
+            commands = commandList;
         }
 
         public int RepeatsInList()
