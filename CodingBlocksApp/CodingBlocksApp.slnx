@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../CodingBlocksAppTesting/CodingBlocksAppTesting.csproj" Id="d2fa809f-c54d-4c6b-ab51-caf8a692a360" />
+  <Project Path="../CommandUI/CommandUI.csproj" Id="fd1bca74-ce41-440b-99a1-b3ce5fea3fc1" />
   <Project Path="CodingBlocksApp.csproj" />
 </Solution>
