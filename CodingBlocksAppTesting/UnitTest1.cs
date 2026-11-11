@@ -78,9 +78,8 @@ namespace CodingBlocksAppTesting
         {
             World world = new World(new Point(0, 0), 10, 10);
 
-            RepeatCommand repeat = new RepeatCommand(3);
-            repeat.Add(new MoveCommand(2));
-            repeat.Add(new TurnCommand(false));
+            RepeatCommand repeat = new RepeatCommand(3, new List<Command> { new MoveCommand(2),
+                                                                            new TurnCommand(false)});
 
             repeat.Execute(world);
 
@@ -91,48 +90,24 @@ namespace CodingBlocksAppTesting
         [Fact]
         public void NumberOfCommandsMetric()
         {
-            List<Command> commands = new List<Command>();
+            List<Command> commands = new List<Command> { new MoveCommand(1),
+                                                         new TurnCommand(false),
+                                                         new RepeatCommand(3, new List<Command> { new MoveCommand(2),
+                                                                                                  new TurnCommand(true) })};
 
-            commands.Add(new MoveCommand(1));
-            commands.Add(new TurnCommand(false));
-            commands.Add(new MoveCommand(2));
-
-            RepeatCommand repeat = new RepeatCommand(3);
-            repeat.Add(new MoveCommand(2));
-            repeat.Add(new TurnCommand(true));
-
-            commands.Add(repeat);
 
             Metrics metrics = new Metrics();
 
-            Assert.Equal(metrics.GetNumCommands(commands), 6);
+            Assert.Equal(metrics.GetNumCommands(commands), 5);
         }
 
         [Fact]
         public void NumberOfRepeatsMetric()
         {
-            List<Command> commands = new List<Command>();
-
-            commands.Add(new MoveCommand(3));
-
-            RepeatCommand repeat1 = new RepeatCommand(2);
-
-            repeat1.Add(new MoveCommand(1));
-            repeat1.Add(new TurnCommand(false));
-
-            RepeatCommand repeat2 = new RepeatCommand(3);
-
-            repeat2.Add(new MoveCommand(2));
-
-            repeat1.Add(repeat2);
-
-            commands.Add(repeat1);
-
-            RepeatCommand repeat3 = new RepeatCommand(2);
-
-            repeat3.Add(new MoveCommand(1));
-
-            commands.Add(repeat3);
+            List<Command> commands = new List<Command> { new  MoveCommand(3),
+                                                         new RepeatCommand(2, new List<Command> { new TurnCommand(false),
+                                                                                                  new RepeatCommand(3, new List<Command> { new MoveCommand(1) })}),
+                                                         new RepeatCommand(2, new List<Command> { new MoveCommand(1) })};
 
             Metrics metrics = new Metrics();
 
@@ -142,40 +117,12 @@ namespace CodingBlocksAppTesting
         [Fact]
         public void MaxNestingMetric()
         {
-            List<Command> commands = new List<Command>();
+            List<Command> commands = new List<Command> { new MoveCommand(3),
+                                                         new RepeatCommand(2, new List<Command> { new TurnCommand(false),
+                                                                                                  new RepeatCommand(3, new List<Command> { new MoveCommand(1),
+                                                                                                                                           new RepeatCommand(2, new List<Command> { new MoveCommand(1) })})}),
+                                                         new RepeatCommand(2, new List<Command> { new RepeatCommand(2, new List<Command> { new MoveCommand(2) }) })};
 
-            commands.Add(new MoveCommand(3));
-
-            RepeatCommand repeat1 = new RepeatCommand(2);
-
-            repeat1.Add(new MoveCommand(1));
-            repeat1.Add(new TurnCommand(false));
-
-            RepeatCommand repeat2 = new RepeatCommand(3);
-
-            repeat2.Add(new MoveCommand(2));
-
-            RepeatCommand repeat3 = new RepeatCommand(2);
-
-            repeat3.Add(new MoveCommand(1));
-
-            repeat2.Add(repeat3);
-
-            repeat1.Add(repeat2);
-
-            commands.Add(repeat1);
-
-            RepeatCommand repeat4 = new RepeatCommand(2);
-
-            repeat4.Add(new MoveCommand(1));
-
-            RepeatCommand repeat5 = new RepeatCommand(2);
-
-            repeat5.Add(new MoveCommand(2));
-
-            repeat4.Add(repeat5);
-
-            commands.Add(repeat4);
 
             Metrics metrics = new Metrics();
 

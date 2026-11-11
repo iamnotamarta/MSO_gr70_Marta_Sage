@@ -39,7 +39,7 @@ namespace CodingBlocksApp
                         break;
                     case "Repeat":
                         {
-                            RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
+                            RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]), []);
 
                             InterpretRepeat(repeat, list, i, 4);
 
@@ -85,7 +85,7 @@ namespace CodingBlocksApp
                         break;
                     case "Repeat":
                         {
-                            RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]));
+                            RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]), []);
 
                             InterpretRepeat(repeat, list, i + 1, depth + 4);
 
