@@ -10,13 +10,25 @@ namespace CommandUI
             InitializeComponent();
         }
 
+        private bool CheckCommandBox()
+        {
+            if (commandsBox.Text == "")
+            {
+                MessageBox.Show("No commands", "Error", MessageBoxButtons.OK);
+                return false;
+            }
+            return true;
+        }
+
         private void run_Click(object sender, EventArgs e)
         {
-
+            if (!CheckCommandBox())
+                return;
         }
         private void metrics_Click(object sender, EventArgs e)
         {
-
+            if (!CheckCommandBox())
+                return;
         }
 
         private void outBox_TextChanged(object sender, EventArgs e)
@@ -25,25 +37,30 @@ namespace CommandUI
         }
 
         private void programSelectorComboBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
+        {   //not that good according to open/closed
             switch (programSelectorComboBox.SelectedIndex)
             {
                 case 0:
+                    commandsBox.ReadOnly = true;
                     // code block
                     break;
                 case 1:
+                    commandsBox.ReadOnly = true;
                     // code block
                     break;
                 case 2:
+                    commandsBox.ReadOnly = true;
                     // code block
                     break;
                 case 3:
                     // code block
+                    commandsBox.ReadOnly = false;
                     string commandStringList;
-                    pickfile(out commandStringList);
+                    PickFile(out commandStringList);
                     commandsBox.Text = commandStringList;
                     break;
                 default:
+                    commandsBox.ReadOnly = false;
                     // code block
                     break;
             }
@@ -51,7 +68,7 @@ namespace CommandUI
 
 
         //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
-        void pickfile(out string content)
+        void PickFile(out string content)
         {
             var fileContent = string.Empty;
             var filePath = string.Empty;
@@ -77,7 +94,6 @@ namespace CommandUI
                 }
             }
 
-            //MessageBox.Show(fileContent, "File Content at path: " + filePath, MessageBoxButtons.OK);
             content = fileContent;
         }
 
