@@ -25,6 +25,26 @@ namespace CommandUI
             if (!CheckCommandBox())
                 return;
         }
+
+        void CreateGrid()
+        {
+            Panel Grid = new Panel();
+            List<string> stringGrid = new List<string>();
+            int rows = stringGrid.Count;
+
+            int collums = 0;
+            foreach (char c in stringGrid[0])
+            {
+                collums++;
+            }
+            this.Controls.Add(Grid);
+            Grid.Size = new Size(collums, rows);
+
+            
+
+        }
+
+
         private void metrics_Click(object sender, EventArgs e)
         {
             if (!CheckCommandBox())
