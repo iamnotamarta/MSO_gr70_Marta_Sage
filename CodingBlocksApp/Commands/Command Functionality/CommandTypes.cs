@@ -70,4 +70,36 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             }
         }
     }
+
+    public class RepeatUntilCommand : Command
+    {
+        private List<Command> commands = new List<Command>();
+        private bool wall;
+
+        public RepeatUntilCommand(bool wallCondition, List<Command> commandList)
+        {
+            commands = commandList;
+
+            wall = wallCondition;
+        }
+
+        private bool ConditionMet()
+        {
+            // Check (with the character) if the condition has been met
+            return false;
+        }
+
+        public void Execute(World world)
+        {
+            while (!ConditionMet()) 
+            {
+                foreach(Command command in commands)
+                {
+                    command.Execute(world);
+                }
+            }
+        }
+
+
+    }
 }
