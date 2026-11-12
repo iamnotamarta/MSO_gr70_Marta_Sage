@@ -11,7 +11,7 @@ namespace CodingBlocksApp
 {
     class IO
     {
-
+        [STAThread]
         static void Main()
         {
             CommandUI.Program.Main();

@@ -28,12 +28,88 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            run = new Button();
+            metrics = new Button();
+            commandsBox = new TextBox();
+            outBox = new TextBox();
+            programSelectorComboBox = new ComboBox();
+            openFileDialog = new OpenFileDialog();
+            SuspendLayout();
+            // 
+            // run
+            // 
+            run.Location = new Point(318, 299);
+            run.Name = "run";
+            run.Size = new Size(94, 29);
+            run.TabIndex = 0;
+            run.Text = "Run";
+            run.UseVisualStyleBackColor = true;
+            run.Click += run_Click;
+            // 
+            // metrics
+            // 
+            metrics.Location = new Point(418, 299);
+            metrics.Name = "metrics";
+            metrics.Size = new Size(94, 29);
+            metrics.TabIndex = 1;
+            metrics.Text = "Metrics";
+            metrics.UseVisualStyleBackColor = true;
+            metrics.Click += metrics_Click;
+            // 
+            // commandsBox
+            // 
+            commandsBox.Location = new Point(318, 12);
+            commandsBox.Multiline = true;
+            commandsBox.Name = "commandsBox";
+            commandsBox.ScrollBars = ScrollBars.Vertical;
+            commandsBox.Size = new Size(194, 281);
+            commandsBox.TabIndex = 2;
+            // 
+            // outBox
+            // 
+            outBox.Location = new Point(318, 336);
+            outBox.Multiline = true;
+            outBox.Name = "outBox";
+            outBox.ReadOnly = true;
+            outBox.Size = new Size(194, 102);
+            outBox.TabIndex = 3;
+            outBox.Text = "<Output>";
+            outBox.TextChanged += outBox_TextChanged;
+            // 
+            // programSelectorComboBox
+            // 
+            programSelectorComboBox.FormattingEnabled = true;
+            programSelectorComboBox.Items.AddRange(new object[] { "Basic", "Advanced", "Expert", "Load File" });
+            programSelectorComboBox.Location = new Point(11, 12);
+            programSelectorComboBox.Name = "programSelectorComboBox";
+            programSelectorComboBox.Size = new Size(130, 28);
+            programSelectorComboBox.TabIndex = 4;
+            programSelectorComboBox.Text = "Select Program";
+            programSelectorComboBox.SelectedIndexChanged += programSelectorComboBox_SelectedIndexChanged;
+            // 
+            // CommandAppUI
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Text = "Form1";
+            Controls.Add(programSelectorComboBox);
+            Controls.Add(outBox);
+            Controls.Add(commandsBox);
+            Controls.Add(metrics);
+            Controls.Add(run);
+            Name = "CommandAppUI";
+            Text = "WOAH SUPER COOL UI";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Button run;
+        private Button metrics;
+        private TextBox commandsBox;
+        private TextBox outBox;
+        private ComboBox programSelectorComboBox;
+        private OpenFileDialog openFileDialog;
     }
 }
