@@ -5,7 +5,7 @@ using System.ComponentModel.Design;
 using System.Drawing;
 using System.Globalization;
 
-using CommandUI;
+//using CommandUI;
 
 namespace CodingBlocksApp
 {
@@ -14,7 +14,7 @@ namespace CodingBlocksApp
         [STAThread]
         static void Main()
         {
-            CommandUI.Program.Main();
+            //CommandUI.Program.Main();
             CommandExecutor executor = new CommandExecutor();
             CommandParser parser = new CommandParser(executor);
             World world = new World(new Point(0, 0), 10, 10);

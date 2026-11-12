@@ -1,3 +1,5 @@
+using CodingBlocksApp;
+
 namespace CommandUI
 {
     /*internal*/ public static class Program
@@ -12,6 +14,7 @@ namespace CommandUI
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             Application.Run(new CommandAppUI());
+
         }
     }
 }
