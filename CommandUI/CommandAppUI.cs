@@ -1,5 +1,6 @@
 using CodingBlocksApp;
 using CodingBlocksApp.Commands;
+using CodingBlocksApp.Output;
 using System.Linq.Expressions;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -83,9 +84,16 @@ namespace CommandUI
                 case 3:
                     // code block
                     commandsBox.ReadOnly = false;
-                    string commandStringList;
+                    List<string> commandStringList;
                     PickFile(out commandStringList);
-                    commandsBox.Text = commandStringList;
+                    string display = "";
+                    foreach (string commandString in commandStringList)
+                    {
+                        //display += commandString + "\n";
+                        commandsBox.AppendText(commandString);
+                        commandsBox.AppendText(Environment.NewLine);
+                    }
+                    //commandsBox.Text = display;
                     break;
                 default:
                     commandsBox.ReadOnly = false;
@@ -96,9 +104,9 @@ namespace CommandUI
 
 
         //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
-        void PickFile(out string content)
+        void PickFile(out List<string> content)
         {
-            var fileContent = string.Empty;
+            var fileContent = new List<string>();
             var filePath = string.Empty;
 
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
@@ -113,12 +121,14 @@ namespace CommandUI
                     filePath = openFileDialog.FileName;
 
                     //Read the contents of the file into a stream
-                    var fileStream = openFileDialog.OpenFile();
+                    /*var fileStream = openFileDialog.OpenFile();
 
                     using (StreamReader reader = new StreamReader(fileStream))
                     {
                         fileContent = reader.ReadToEnd();
-                    }
+                    }*/
+                    TxtInput txtInput = new TxtInput();
+                    fileContent = txtInput.ReadInput(filePath);
                 }
             }
 

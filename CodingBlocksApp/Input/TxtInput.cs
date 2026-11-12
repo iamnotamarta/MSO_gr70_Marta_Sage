@@ -8,7 +8,7 @@ namespace CodingBlocksApp.Output
     {
         public override List<string> ReadInput(string path)
         {
-            path = "../../../" + path;
+            //path = "../../../" + path;
 
             List<string> text = new List<string>();
 
