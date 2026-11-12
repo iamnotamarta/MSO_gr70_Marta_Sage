@@ -1,3 +1,5 @@
+using CodingBlocksApp;
+using CodingBlocksApp.Commands;
 using System.Linq.Expressions;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -5,6 +7,8 @@ namespace CommandUI
 {
     public partial class CommandAppUI : Form
     {
+        CommandHandler commandHandler = new CommandHandler();
+        
         public CommandAppUI()
         {
             InitializeComponent();
@@ -24,6 +28,8 @@ namespace CommandUI
         {
             if (!CheckCommandBox())
                 return;
+
+            commandHandler.SetStrategy(new CommandExecutor());
         }
 
         void CreateGrid()
@@ -49,6 +55,8 @@ namespace CommandUI
         {
             if (!CheckCommandBox())
                 return;
+
+            commandHandler = new CommandHandler();
         }
 
         private void outBox_TextChanged(object sender, EventArgs e)
