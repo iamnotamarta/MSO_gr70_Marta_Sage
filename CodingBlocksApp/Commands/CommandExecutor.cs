@@ -10,7 +10,12 @@ namespace CodingBlocksApp
 
     public class CommandExecutor : ICommandHandlerStrategy
     {
-        private List<Command> commands = new List<Command>();
+        public List<Command> commands { get; private set; }
+
+        public CommandExecutor() 
+        {
+            commands = new List<Command>();
+        }
 
         
         public void AddCommand(Command command)

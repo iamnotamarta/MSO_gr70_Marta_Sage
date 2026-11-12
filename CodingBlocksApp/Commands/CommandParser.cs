@@ -48,8 +48,17 @@ namespace CodingBlocksApp
                             index += repeat.Length();
 
                             executor.AddCommand(repeat);
+                        }
+                        break;
+                    case "RepeatUntil":
+                        {   
+                            RepeatUntilCommand repeatUntil = new RepeatUntilCommand(words[1], []);
 
+                            InterpretRepeat(repeatUntil, list, index, 4);
 
+                            index += repeatUntil.Length();
+
+                            executor.AddCommand(repeatUntil);
                         }
                         break;
                     default: 
@@ -62,11 +71,11 @@ namespace CodingBlocksApp
             }
         }
 
-        public void InterpretRepeat(RepeatCommand command, List<string> list, int startingIndex, int depth)
+        public void InterpretRepeat(BaseRepeat command, List<string> list, int startingIndex, int depth)
         {
             int index = startingIndex + 1;
 
-            while (list[index].Length - depth >= list[index].Trim(' ').Length && index < list.Count)
+            while (index < list.Count && list[index].Length - depth >= list[index].Trim(' ').Length)
             {
 
                 string[] words = list[index].Trim(' ').Split(' ');
@@ -96,6 +105,17 @@ namespace CodingBlocksApp
                             index += repeat.Length();
 
                             command.Add(repeat);
+                        }
+                        break;
+                    case "RepeatUntil":
+                        {
+                            RepeatUntilCommand repeatUntil = new RepeatUntilCommand(words[1], []);
+
+                            InterpretRepeat(repeatUntil, list, index + 1, depth + 4);
+
+                            index += repeatUntil.Length();
+
+                            command.Add(repeatUntil);
                         }
                         break;
                     default:

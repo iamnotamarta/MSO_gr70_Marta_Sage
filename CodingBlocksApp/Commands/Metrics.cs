@@ -22,9 +22,9 @@ namespace CodingBlocksApp.Commands
 
             foreach (Command command in commands)
             {
-                if (command is CommandComposite comp)
+                if (command is BaseRepeat repeat)
                 {
-                    num += 1 + comp.Length();
+                    num += 1 + repeat.Length();
                 }
                 else
                 {
@@ -41,7 +41,7 @@ namespace CodingBlocksApp.Commands
 
             foreach (Command command in commands)
             {
-                if (command is RepeatCommand repeat)
+                if (command is BaseRepeat repeat)
                 {
                     num += 1 + repeat.RepeatsInList();
                 }
@@ -59,9 +59,9 @@ namespace CodingBlocksApp.Commands
             {
                 num = 0;
 
-                if (command is CommandComposite comp)
+                if (command is BaseRepeat repeat)
                 {
-                    num += 1 + comp.Nesting();
+                    num += 1 + repeat.Nesting();
 
                     if (num > max)
                     {

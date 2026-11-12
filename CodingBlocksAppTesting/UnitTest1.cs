@@ -68,7 +68,7 @@ namespace CodingBlocksAppTesting
 
             World world = new World(new Point(0, 0), 10, 10);
 
-            reader.ExecuteCommands(world);
+            reader.UseCommands(world);
 
             Assert.Equal(world._character.Position, new Point(10,5));
         }

@@ -34,29 +34,14 @@ namespace CodingBlocksApp.Commands.Command_Functionality
 
     }
 
-    public class RepeatCommand : CommandComposite
+    public class RepeatCommand : BaseRepeat
     {
         private int num;
-        public RepeatCommand(int number, List<Command> commandList)
+        public RepeatCommand(int number, List<Command> commandList) : base(commandList)
         {
             num = number;
 
             commands = commandList;
-        }
-
-        public int RepeatsInList()
-        {
-            int amount = 0;
-
-            foreach (Command command in commands)
-            {
-                if (command is RepeatCommand repeat)
-                {
-                    amount += 1 + repeat.RepeatsInList();
-                }
-            }
-
-            return amount;
         }
 
         public override void Execute(World world)
@@ -71,16 +56,14 @@ namespace CodingBlocksApp.Commands.Command_Functionality
         }
     }
 
-    public class RepeatUntilCommand : Command
+    public class RepeatUntilCommand : BaseRepeat
     {
-        private List<Command> commands = new List<Command>();
-        private bool wall;
+        private string condition;
 
-        public RepeatUntilCommand(bool wallCondition, List<Command> commandList)
+        public RepeatUntilCommand(string cond, List<Command> commandList) : base(commandList)
         {
             commands = commandList;
-
-            wall = wallCondition;
+            condition = cond;
         }
 
         private bool ConditionMet()
