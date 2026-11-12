@@ -5,13 +5,16 @@ using System.ComponentModel.Design;
 using System.Drawing;
 using System.Globalization;
 
+using CommandUI;
+
 namespace CodingBlocksApp
 {
     class IO
     {
-
+        [STAThread]
         static void Main()
-        { 
+        {
+            CommandUI.Program.Main();
             CommandExecutor executor = new CommandExecutor();
             CommandParser parser = new CommandParser(executor);
             World world = new World(new Point(0, 0), 10, 10);
