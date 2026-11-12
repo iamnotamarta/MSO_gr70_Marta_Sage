@@ -40,17 +40,17 @@ namespace CodingBlocksApp
 
             if (action2 == "X")
             {
-                executor.ExecuteCommands(world);
+                executor.UseCommands(world);
                 world.SaveEndstate();
             }
             else if (action2 == "M")
             {
-                int[] metrics = executor.GetMetrics();
+                //int[] metrics = executor.GetMetrics();
 
-                Console.WriteLine("These are the metrics of the program:");
-                Console.WriteLine("Number of commands: " + metrics[0]);
-                Console.WriteLine("Mumber of repeats: " + metrics[1]);
-                Console.WriteLine("Maximum number of nesting: " + metrics[2]);
+                //Console.WriteLine("These are the metrics of the program:");
+                //Console.WriteLine("Number of commands: " + metrics[0]);
+                //Console.WriteLine("Mumber of repeats: " + metrics[1]);
+                //Console.WriteLine("Maximum number of nesting: " + metrics[2]);
             }
             else
             {

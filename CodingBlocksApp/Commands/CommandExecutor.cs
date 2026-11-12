@@ -8,11 +8,9 @@ using System.Text;
 namespace CodingBlocksApp
 {
 
-    public class CommandExecutor
+    public class CommandExecutor : ICommandHandlerStrategy
     {
         private List<Command> commands = new List<Command>();
-
-        private Metrics metrics = new Metrics();
 
         
         public void AddCommand(Command command)
@@ -26,18 +24,12 @@ namespace CodingBlocksApp
             commands = templates.GetRandomTemplate();
         }
 
-
-        public void ExecuteCommands(World world)
+        public void UseCommands(World world)
         {
             foreach (Command command in commands)
             {
                 command.Execute(world);
             }
-        }
-
-        public int[] GetMetrics()
-        {
-            return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
         }
     }
 }

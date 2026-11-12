@@ -5,8 +5,17 @@ using System.Text;
 
 namespace CodingBlocksApp.Commands
 {
-    public class Metrics
+    public class Metrics : ICommandHandlerStrategy
     {
+        private readonly List<Command> commands = new List<Command>();
+        
+        public void UseCommands()
+        {
+            int lines = GetNumCommands(commands);
+            int repeats = GetNumRepeats(commands);
+            int nesting = GetMaxNesting(commands);
+        }
+        
         public int GetNumCommands(List<Command> commands)
         {
             int num = 0;
@@ -62,6 +71,11 @@ namespace CodingBlocksApp.Commands
             }
 
             return max;
+        }
+
+        public void AddCommand(Command command)
+        {
+            commands.Add(command);
         }
     }
 }

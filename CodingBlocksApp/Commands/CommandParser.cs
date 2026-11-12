@@ -7,7 +7,7 @@ namespace CodingBlocksApp
 {
     public class CommandParser
     {
-        private CommandExecutor executor;
+        private readonly CommandExecutor executor;
 
         public CommandParser(CommandExecutor commandExecutor)
         {
@@ -17,9 +17,11 @@ namespace CodingBlocksApp
 
         public void ConvertStrings(List<string> list)
         {
-            for (int i = 0; i < list.Count; i++)
+            int index = 0;
+
+            while (index < list.Count)
             {
-                string[] words = list[i].Split(' ');
+                string[] words = list[index].Split(' ');
 
 
                 switch (words[0])
@@ -41,9 +43,9 @@ namespace CodingBlocksApp
                         {
                             RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]), []);
 
-                            InterpretRepeat(repeat, list, i, 4);
+                            InterpretRepeat(repeat, list, index, 4);
 
-                            i += repeat.Length();
+                            index += repeat.Length();
 
                             executor.AddCommand(repeat);
 
@@ -55,17 +57,19 @@ namespace CodingBlocksApp
                             throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!");
                         } break;
                 }
+
+                index++;
             }
         }
 
-        public void InterpretRepeat(RepeatCommand command, List<string> list, int index, int depth)
+        public void InterpretRepeat(RepeatCommand command, List<string> list, int startingIndex, int depth)
         {
-            int i = index + 1;
+            int index = startingIndex + 1;
 
-            while (list[i].Length - depth >= list[i].Trim(' ').Length && i < list.Count)
+            while (list[index].Length - depth >= list[index].Trim(' ').Length && index < list.Count)
             {
 
-                string[] words = list[i].Trim(' ').Split(' ');
+                string[] words = list[index].Trim(' ').Split(' ');
 
 
                 switch (words[0])
@@ -87,19 +91,19 @@ namespace CodingBlocksApp
                         {
                             RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]), []);
 
-                            InterpretRepeat(repeat, list, i + 1, depth + 4);
+                            InterpretRepeat(repeat, list, index + 1, depth + 4);
 
-                            i += repeat.Length();
+                            index += repeat.Length();
 
                             command.Add(repeat);
                         }
                         break;
                     default:
-                        { }
+                        { throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!"); }
                         break;
                 }
 
-                i++;
+                index++;
             }
         }
 
