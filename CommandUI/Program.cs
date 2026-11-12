@@ -1,3 +1,5 @@
+using CodingBlocksApp;
+
 namespace CommandUI
 {
     /*internal*/ public static class Program
