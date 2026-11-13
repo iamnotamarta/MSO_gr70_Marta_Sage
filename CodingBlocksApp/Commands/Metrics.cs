@@ -9,7 +9,7 @@ namespace CodingBlocksApp.Commands
     {
         //private readonly List<Command> commands = new List<Command>();
         
-        public string UseCommands(List<Command> commands)
+        public string UseCommands(List<Command> commands, Character character)
         {
             int lines = GetNumCommands(commands);
             int repeats = GetNumRepeats(commands);

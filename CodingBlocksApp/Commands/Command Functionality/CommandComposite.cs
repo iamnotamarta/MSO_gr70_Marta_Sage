@@ -80,12 +80,6 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return amount;
         }
 
-        public virtual void Execute(Character character)
-        {
-            foreach (Command command in commands)
-            {
-                command.Execute(character);
-            }
-        }
+        public abstract string Execute(Character character);
     }
 }

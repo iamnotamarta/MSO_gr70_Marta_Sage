@@ -9,6 +9,7 @@ namespace CommandUI
     public partial class CommandAppUI : Form
     {
         CommandHandler commandHandler = new CommandHandler();
+        Character character = new Character(new Point(0, 0), Facing.east);
         
         public CommandAppUI()
         {
@@ -33,7 +34,7 @@ namespace CommandUI
             commandHandler.SetStrategy(new CommandExecutor());
             TxtInput txtInput = new TxtInput();
             List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
-            string output = commandHandler.StartCommands(commandStrings);
+            string output = commandHandler.StartCommands(commandStrings, character);
             ShowOutput(output);
         }
 
@@ -64,7 +65,7 @@ namespace CommandUI
             commandHandler.SetStrategy(new Metrics());
             TxtInput txtInput = new TxtInput();
             List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
-            string output = commandHandler.StartCommands(commandStrings);
+            string output = commandHandler.StartCommands(commandStrings, character);
             ShowOutput(output);
         }
 
