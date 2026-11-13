@@ -63,7 +63,7 @@ namespace CommandUI
                 }
             }
             
-            Grid.Location = new Point(550, 50);
+            Grid.Location = new Point(350, 15);
             Grid.Size = new Size(columns * BoxWidth, rows * BoxWidth);
             this.Controls.Add(Grid);
             DrawLine(new Point(0, 0), new Point(0, 1), Grid);

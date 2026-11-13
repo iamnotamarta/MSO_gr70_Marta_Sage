@@ -38,7 +38,7 @@
             // 
             // run
             // 
-            run.Location = new Point(318, 299);
+            run.Location = new Point(147, 299);
             run.Name = "run";
             run.Size = new Size(94, 29);
             run.TabIndex = 0;
@@ -48,7 +48,7 @@
             // 
             // metrics
             // 
-            metrics.Location = new Point(418, 299);
+            metrics.Location = new Point(247, 299);
             metrics.Name = "metrics";
             metrics.Size = new Size(94, 29);
             metrics.TabIndex = 1;
@@ -58,7 +58,7 @@
             // 
             // commandsBox
             // 
-            commandsBox.Location = new Point(318, 12);
+            commandsBox.Location = new Point(147, 12);
             commandsBox.Multiline = true;
             commandsBox.Name = "commandsBox";
             commandsBox.ScrollBars = ScrollBars.Vertical;
@@ -67,7 +67,7 @@
             // 
             // outBox
             // 
-            outBox.Location = new Point(318, 336);
+            outBox.Location = new Point(147, 336);
             outBox.Multiline = true;
             outBox.Name = "outBox";
             outBox.ReadOnly = true;
