@@ -1,4 +1,6 @@
-﻿namespace CommandUI
+﻿using CodingBlocksApp.Output;
+
+namespace CommandUI
 {
     partial class CommandAppUI
     {
@@ -35,6 +37,8 @@
             programSelectorComboBox = new ComboBox();
             openFileDialog = new OpenFileDialog();
             exerciseSelectorComboBox = new ComboBox();
+            CreateGrid(txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt"));
+            DrawCharacter(new Point(0, 0), CodingBlocksApp.Facing.south);
             SuspendLayout();
             // 
             // run
@@ -72,6 +76,7 @@
             outBox.Multiline = true;
             outBox.Name = "outBox";
             outBox.ReadOnly = true;
+            outBox.ScrollBars = ScrollBars.Vertical;
             outBox.Size = new Size(194, 102);
             outBox.TabIndex = 3;
             outBox.Text = "<Output>";
@@ -91,7 +96,7 @@
             // exerciseSelectorComboBox
             // 
             exerciseSelectorComboBox.FormattingEnabled = true;
-            exerciseSelectorComboBox.Items.AddRange(new object[] { "Small", "Average", "Large" });
+            exerciseSelectorComboBox.Items.AddRange(new object[] { "Small", "Average", "Large", "Empty", "Select File" });
             exerciseSelectorComboBox.Location = new Point(11, 299);
             exerciseSelectorComboBox.Name = "exerciseSelectorComboBox";
             exerciseSelectorComboBox.Size = new Size(130, 28);
@@ -126,5 +131,8 @@
         private ComboBox programSelectorComboBox;
         private OpenFileDialog openFileDialog;
         private ComboBox exerciseSelectorComboBox;
+        private Panel Grid;
+        private Panel Character;
+        private Panel NextStep;
     }
 }

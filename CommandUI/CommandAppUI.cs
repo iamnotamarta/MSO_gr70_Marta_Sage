@@ -1,3 +1,4 @@
+using CodingBlocksApp;
 using CodingBlocksApp.Output;
 using System.DirectoryServices;
 using System.Linq.Expressions;
@@ -7,6 +8,7 @@ namespace CommandUI
 {
     public partial class CommandAppUI : Form
     {
+        TxtInput txtInput = new TxtInput();
         public CommandAppUI()
         {
             InitializeComponent();
@@ -29,9 +31,9 @@ namespace CommandUI
                 return;
         }
 
-        private Panel Grid;// = new Panel();
         void CreateGrid(List<string> stringGrid)
         {
+            this.Controls.Remove(Grid); //removes previous grid
             Grid = new Panel();
             //List<string> stringGrid = new List<string>();
             //List<string> stringGrid = ["oo+++", "+oo++", "++o++", "++o++", "++oox"];
@@ -102,6 +104,55 @@ namespace CommandUI
             line.BringToFront();
         }
 
+        void DrawCharacter(Point gridPosition, Facing dir)
+        {
+            this.Controls.Remove(Character);
+            Character = new Panel();
+
+            int BoxWidth = 40;
+            int CharSize = 20;
+
+            Character.BackColor = Color.Yellow;
+            Character.Size = new Size(CharSize, CharSize);
+
+            int x = Grid.Location.X + gridPosition.X * BoxWidth + BoxWidth / 2;
+            int y = Grid.Location.Y + gridPosition.Y * BoxWidth + BoxWidth / 2;
+
+            Character.Location = new Point(x - CharSize / 2, y - CharSize / 2);
+
+            this.Controls.Add(Character);
+            Character.BringToFront();
+
+
+            this.Controls.Remove(NextStep);
+            NextStep = new Panel();
+            NextStep.BackColor = Color.Orange;
+            int StepSize = CharSize / 2;
+            NextStep.Size = new Size(StepSize, StepSize);
+
+            NextStep.Location = new Point(x - StepSize / 2, y - StepSize / 2);
+
+            switch (dir)
+            {
+                case Facing.north:
+                    NextStep.Location = new Point(NextStep.Location.X, NextStep.Location.Y - (BoxWidth / 5));
+                    break;
+                case Facing.south:
+                    NextStep.Location = new Point(NextStep.Location.X, NextStep.Location.Y + (BoxWidth / 5));
+                    break;
+                case Facing.east:
+                    NextStep.Location = new Point(NextStep.Location.X - (BoxWidth / 5), NextStep.Location.Y);
+                    break;
+                case Facing.west:
+                    NextStep.Location = new Point(NextStep.Location.X + (BoxWidth / 5), NextStep.Location.Y);
+                    break;
+                default:
+                    break;
+            }
+
+            this.Controls.Add(NextStep);
+            NextStep.BringToFront();
+        }
 
 
         private void metrics_Click(object sender, EventArgs e)
@@ -178,7 +229,6 @@ namespace CommandUI
 
         private void exerciseSelectorComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            TxtInput txtInput = new TxtInput();
             List<string> stringGrid = new List<string>();
             switch (exerciseSelectorComboBox.SelectedIndex)
             {
@@ -191,10 +241,16 @@ namespace CommandUI
                 case 2: //big
                     stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Big.txt");
                     break;
+                case 3:
+                    stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt");
+                    break;
+                case 4:
+                    //DONT FORGET TO IMPLEMENT
+                    break;
                 default:
+                    stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt");
                     break;
             }
-            this.Controls.Remove(Grid);
             CreateGrid(stringGrid);
         }
 
