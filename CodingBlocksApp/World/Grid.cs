@@ -17,6 +17,7 @@ namespace CodingBlocksApp
             Width = width;
             Height = height;
             CanWalkThere = new bool[Width, Height];
+            Finish = new Point(-1, -1);
         }
         void SetGridDimensions(int width, int height)
         {

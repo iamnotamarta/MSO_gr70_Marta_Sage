@@ -82,7 +82,7 @@ namespace CommandUI
                         character.Grid.SetSafeWalkingSpot(j, i);
                         character.Grid.SetFinish(new Point(j, i));
                     }
-                    else //if (Char.ToUpper(c) == '+')
+                    else
                     {
                         Box.BackColor = Color.Red;
                     }
