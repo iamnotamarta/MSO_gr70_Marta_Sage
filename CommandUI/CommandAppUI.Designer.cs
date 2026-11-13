@@ -34,6 +34,7 @@
             outBox = new TextBox();
             programSelectorComboBox = new ComboBox();
             openFileDialog = new OpenFileDialog();
+            exerciseSelectorComboBox = new ComboBox();
             SuspendLayout();
             // 
             // run
@@ -87,11 +88,23 @@
             programSelectorComboBox.Text = "Select Program";
             programSelectorComboBox.SelectedIndexChanged += programSelectorComboBox_SelectedIndexChanged;
             // 
+            // exerciseSelectorComboBox
+            // 
+            exerciseSelectorComboBox.FormattingEnabled = true;
+            exerciseSelectorComboBox.Items.AddRange(new object[] { "Small", "Average", "Large" });
+            exerciseSelectorComboBox.Location = new Point(11, 299);
+            exerciseSelectorComboBox.Name = "exerciseSelectorComboBox";
+            exerciseSelectorComboBox.Size = new Size(130, 28);
+            exerciseSelectorComboBox.TabIndex = 5;
+            exerciseSelectorComboBox.Text = "Select Exercise";
+            exerciseSelectorComboBox.SelectedIndexChanged += exerciseSelectorComboBox_SelectedIndexChanged;
+            // 
             // CommandAppUI
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(exerciseSelectorComboBox);
             Controls.Add(programSelectorComboBox);
             Controls.Add(outBox);
             Controls.Add(commandsBox);
@@ -112,5 +125,6 @@
         private TextBox outBox;
         private ComboBox programSelectorComboBox;
         private OpenFileDialog openFileDialog;
+        private ComboBox exerciseSelectorComboBox;
     }
 }

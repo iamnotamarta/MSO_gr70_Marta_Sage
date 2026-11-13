@@ -62,7 +62,7 @@ namespace CommandUI
                     j++;
                 }
             }
-            
+
             Grid.Location = new Point(350, 15);
             Grid.Size = new Size(columns * BoxWidth, rows * BoxWidth);
             this.Controls.Add(Grid);
@@ -174,6 +174,27 @@ namespace CommandUI
 
             content = fileContent;
         }
+
+        private void exerciseSelectorComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            switch (exerciseSelectorComboBox.SelectedIndex)
+            {
+                case 0: //small
+                    // code block
+                    break;
+                case 1: //average
+                    // code block
+                    break;
+                case 2: //big
+                    // code block
+                    break;
+                default:
+                    break;
+            }
+        }
+
+
+
 
 
     }
