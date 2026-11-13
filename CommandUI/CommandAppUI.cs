@@ -31,25 +31,34 @@ namespace CommandUI
 
         private void run_Click(object sender, EventArgs e)
         {
-            //CreateGrid();
             if (!CheckCommandBox())
                 return;
 
+            character = new Character(new Point(0, 0), Facing.east, character.Grid);
             commandHandler.SetStrategy(new CommandExecutor());
-            TxtInput txtInput = new TxtInput();
             List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
             string output = commandHandler.StartCommands(commandStrings, character);
             ShowOutput(output);
+            DrawCharacter(character.Position, character.Orientation);
+            int pair = 0;
+            while(pair < character.Visited.Count / 2)
+            {
+                Point a = character.Visited[2 * pair];
+                Point b = character.Visited[(2 * pair) + 1];
+                DrawLine(a, b);
+                pair++;
+            }
         }
 
         private void CreateGrid(List<string> stringGrid)
         {
             this.Controls.Remove(Grid); //removes previous grid
             Grid = new Panel();
-            //List<string> stringGrid = new List<string>();
-            //List<string> stringGrid = ["oo+++", "+oo++", "++o++", "++o++", "++oox"];
+
             int rows = stringGrid.Count;
             int columns = stringGrid[0].Length;
+
+            character.Grid = new Grid(columns, rows);
 
             int BoxWidth = 40;
 
@@ -61,11 +70,16 @@ namespace CommandUI
                     Panel Box = new Panel();
                     if (Char.ToUpper(c) == 'O')
                     {
-                        Box.BackColor = Color.Gray;
+                        if ((i + j) % 2 == 0)
+                            Box.BackColor = Color.Gray;
+                        else
+                            Box.BackColor = Color.LightGray;
+                        character.Grid.SetSafeWalkingSpot(j, i);
                     }
                     else if (Char.ToUpper(c) == 'X')
                     {
                         Box.BackColor = Color.Green;
+                        character.Grid.SetSafeWalkingSpot(j, i);
                     }
                     else //if (Char.ToUpper(c) == '+')
                     {
@@ -152,10 +166,10 @@ namespace CommandUI
                     NextStep.Location = new Point(NextStep.Location.X, NextStep.Location.Y + (BoxWidth / 5));
                     break;
                 case Facing.east:
-                    NextStep.Location = new Point(NextStep.Location.X - (BoxWidth / 5), NextStep.Location.Y);
+                    NextStep.Location = new Point(NextStep.Location.X + (BoxWidth / 5), NextStep.Location.Y);
                     break;
                 case Facing.west:
-                    NextStep.Location = new Point(NextStep.Location.X + (BoxWidth / 5), NextStep.Location.Y);
+                    NextStep.Location = new Point(NextStep.Location.X - (BoxWidth / 5), NextStep.Location.Y);
                     break;
                 default:
                     break;
@@ -205,14 +219,11 @@ namespace CommandUI
                     commandsBox.ReadOnly = false;
                     List<string> commandStringList;
                     PickFile(out commandStringList);
-                    string display = "";
                     foreach (string commandString in commandStringList)
                     {
-                        //display += commandString + "\n";
                         commandsBox.AppendText(commandString);
                         commandsBox.AppendText(Environment.NewLine);
                     }
-                    //commandsBox.Text = display;
                     break;
                 default:
                     commandsBox.ReadOnly = false;
@@ -239,53 +250,13 @@ namespace CommandUI
                     //Get the path of specified file
                     filePath = openFileDialog.FileName;
 
-                    //Read the contents of the file into a stream
-                    /*var fileStream = openFileDialog.OpenFile();
-
-                    using (StreamReader reader = new StreamReader(fileStream))
-                    {
-                        fileContent = reader.ReadToEnd();
-                    }*/
+                    //Read the contents of the file
                     TxtInput txtInput = new TxtInput();
                     fileContent = txtInput.ReadInput(filePath);
                 }
             }
 
             content = fileContent;
-        }
-
-        void SaveFile(List<string> stringList)
-        {
-            string filePath = string.Empty;
-
-            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
-            {
-                saveFileDialog.InitialDirectory = "c:\\";
-                saveFileDialog.Filter = "txt files (*.txt)|*.txt";
-                saveFileDialog.FilterIndex = 1;
-                saveFileDialog.RestoreDirectory = true;
-                saveFileDialog.DefaultExt = "txt";
-                saveFileDialog.AddExtension = true;
-
-                if (saveFileDialog.ShowDialog() == DialogResult.OK)
-                {
-                    filePath = saveFileDialog.FileName;
-
-                    using (StreamWriter writer = new StreamWriter(filePath))
-                    {
-                        foreach (string row in stringList)
-                        {
-                            writer.WriteLine(row);
-                        }
-                    }
-
-                    MessageBox.Show(
-                        "File successfully exported!",
-                        "Export successful",
-                        MessageBoxButtons.OK
-                    );
-                }
-            }
         }
 
         private void exerciseSelectorComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -302,11 +273,11 @@ namespace CommandUI
                 case 2: //big
                     stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Big.txt");
                     break;
-                case 3:
+                case 3: //empty
                     stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt");
                     break;
-                case 4:
-                    //DONT FORGET TO IMPLEMENT
+                case 4: //select file
+                    PickFile(out stringGrid);
                     break;
                 default:
                     stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt");

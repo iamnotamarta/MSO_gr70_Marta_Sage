@@ -10,25 +10,48 @@ namespace CodingBlocksApp
     {
         public Point Position;
         public Facing Orientation;
+        public Grid Grid;
+        public List<Point> Visited { get; private set; }
 
         public Character(Point position, Facing orientation)
         {
             Position = position;
             Orientation = orientation;
+            Visited = new List<Point>();
+        }
+
+        public Character(Point position, Facing orientation, Grid grid)
+        {
+            Position = position;
+            Orientation = orientation;
+            Grid = grid;
+            Visited = new List<Point>();
         }
 
         public void Move(int steps)
         {
+            Point TempPos = new Point(Position.X, Position.Y);
             switch (Orientation)
             {
                 case (Facing.north):
-                    Position.Y -= steps; break;
+                    TempPos.Y -= steps; break;
                 case (Facing.east):
-                    Position.X += steps; break;
+                    TempPos.X += steps; break;
                 case (Facing.south):
-                    Position.Y += steps; break;
+                    TempPos.Y += steps; break;
                 default:
-                    Position.X -= steps; break;
+                    TempPos.X -= steps; break;
+            }
+
+            if (Grid.CheckWalkingSpot(TempPos))
+            {
+                Visited.Add(Position);
+                Position = TempPos;
+                Visited.Add(Position);
+            }
+            else
+            {
+                MessageBox.Show($"Can't walk there mate! {TempPos}", "Exception Thrown");
             }
         }
 

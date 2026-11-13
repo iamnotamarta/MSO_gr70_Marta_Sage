@@ -38,7 +38,7 @@ namespace CommandUI
             exerciseSelectorComboBox = new ComboBox();
             exportButton = new Button();
             CreateGrid(txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt"));
-            DrawCharacter(new Point(0, 0), CodingBlocksApp.Facing.south);
+            //DrawCharacter(new Point(0, 0), CodingBlocksApp.Facing.south);
             SuspendLayout();
             // 
             // run
