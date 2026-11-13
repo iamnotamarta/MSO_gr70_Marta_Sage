@@ -11,26 +11,6 @@ namespace CodingBlocksApp
 
     public class CommandExecutor : ICommandHandlerStrategy
     {
-        //public List<Command> commands { get; private set; }
-
-        public CommandExecutor() 
-        {
-            //commands = new List<Command>();
-        }
-
-
-        //public void AddCommand(Command command)
-        //{
-        //    commands.Add(command);
-        //}
-
-        //public void GetTemplate()
-        //{
-        //    ProgramTemplates templates = new ProgramTemplates();
-        //    commands = templates.GetRandomTemplate();
-        //}
-
-
         public string UseCommands(List<Command> commands, Character character)
         {
             string output = string.Empty;
@@ -39,6 +19,8 @@ namespace CodingBlocksApp
             {
                 output += command.Execute(character) + ", ";
             }
+
+            output = output.Trim(new char[] { ' ', ',' }) + ".";
 
             string endState = Environment.NewLine + "End state (" + character.Position.X + ", " + character.Position.Y + ") facing " + character.Orientation;
 

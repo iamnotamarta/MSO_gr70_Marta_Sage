@@ -6,7 +6,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
 {
     public class TurnCommand : Command
     {
-        private bool turnLeft;
+        private readonly bool turnLeft;
         
         public TurnCommand(bool left)
         {
@@ -34,7 +34,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
 
     public class MoveCommand : Command
     {
-        private int steps;
+        private readonly int steps;
         public MoveCommand(int amount)
         {
             steps = amount;
@@ -50,7 +50,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
 
     public class RepeatCommand : BaseRepeat
     {
-        private int num;
+        private readonly int num;
         public RepeatCommand(int number, List<Command> commandList) : base(commandList)
         {
             num = number;
@@ -70,13 +70,13 @@ namespace CodingBlocksApp.Commands.Command_Functionality
                 }
             }
 
-            return commandLabels;
+            return commandLabels.Trim(new char[] { ' ', ',' });
         }
     }
 
     public class RepeatUntilCommand : BaseRepeat
     {
-        private string condition;
+        private readonly string condition;
 
         public RepeatUntilCommand(string cond, List<Command> commandList) : base(commandList)
         {
@@ -102,7 +102,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
                 }
             }
 
-            return commandLabels;
+            return commandLabels.Trim(new char[] {' ', ','});
         }
 
 
