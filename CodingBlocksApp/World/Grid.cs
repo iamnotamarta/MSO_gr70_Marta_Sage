@@ -1,23 +1,52 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Drawing;
 
 namespace CodingBlocksApp
 {
-    class Grid
+    public class Grid
     {
         private int Width;
         private int Height;
+        public bool[,] CanWalkThere { get; private set; }
+        public Point Finish { get; private set; }
 
         public Grid(int width, int height)
         {
             Width = width;
             Height = height;
+            CanWalkThere = new bool[Width, Height];
         }
         void SetGridDimensions(int width, int height)
         {
             Width = width;
             Height = height;
         }
+
+        public void SetSafeWalkingSpot(int x, int y)
+        {
+            CanWalkThere[x, y] = true;
+        }
+
+        public bool CheckWalkingSpot(Point pos)
+        {
+            bool CanWalk = false;
+            try
+            {
+                CanWalk = CanWalkThere[pos.X, pos.Y];
+            }
+            catch (IndexOutOfRangeException ex)
+            {
+                MessageBox.Show($"Can't walk there mate! {pos}", "Exception Thrown");
+            }
+            return CanWalk;
+        }
+
+        public void SetFinish(Point finish)
+        {
+            Finish = finish;
+        }
+
     }
 }
