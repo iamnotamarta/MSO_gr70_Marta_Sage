@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CodingBlocksApp.Output
+namespace CodingBlocksApp.Input
 {
     public abstract class InputStrategy
     {

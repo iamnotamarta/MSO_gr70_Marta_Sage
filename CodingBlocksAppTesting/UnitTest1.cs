@@ -1,7 +1,7 @@
 ﻿using CodingBlocksApp;
 using CodingBlocksApp.Commands;
 using CodingBlocksApp.Commands.Command_Functionality;
-using CodingBlocksApp.Output;
+using CodingBlocksApp.Input;
 using System.Drawing;
 
 namespace CodingBlocksAppTesting

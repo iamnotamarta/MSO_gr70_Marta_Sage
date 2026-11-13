@@ -1,6 +1,7 @@
 using CodingBlocksApp;
 using System.DirectoryServices;
 using CodingBlocksApp.Commands;
+using CodingBlocksApp.Input;
 using System.Linq.Expressions;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -219,7 +220,7 @@ namespace CommandUI
 
 
         //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
-        private void PickFile(out string content)
+        private void PickFile(out List<string> content)
         {
             var fileContent = new List<string>();
             var filePath = string.Empty;
@@ -242,7 +243,7 @@ namespace CommandUI
                     {
                         fileContent = reader.ReadToEnd();
                     }*/
-                    TxtInput txtInput = new TxtInput();
+
                     fileContent = txtInput.ReadInput(filePath);
                 }
             }
