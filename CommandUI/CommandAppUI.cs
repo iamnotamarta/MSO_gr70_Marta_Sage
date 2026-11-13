@@ -1,3 +1,4 @@
+using CodingBlocksApp.Output;
 using System.DirectoryServices;
 using System.Linq.Expressions;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
@@ -23,16 +24,17 @@ namespace CommandUI
 
         private void run_Click(object sender, EventArgs e)
         {
-            CreateGrid();
+            //CreateGrid();
             if (!CheckCommandBox())
                 return;
         }
 
-        void CreateGrid()
+        private Panel Grid;// = new Panel();
+        void CreateGrid(List<string> stringGrid)
         {
-            Panel Grid = new Panel();
+            Grid = new Panel();
             //List<string> stringGrid = new List<string>();
-            List<string> stringGrid = ["oo+++", "+oo++", "++o++", "++o++", "++oox"];
+            //List<string> stringGrid = ["oo+++", "+oo++", "++o++", "++o++", "++oox"];
             int rows = stringGrid.Count;
             int columns = stringGrid[0].Length;
 
@@ -48,13 +50,13 @@ namespace CommandUI
                     {
                         Box.BackColor = Color.Gray;
                     }
-                    else if (Char.ToUpper(c) == '+')
-                    {
-                        Box.BackColor = Color.Red;
-                    }
                     else if (Char.ToUpper(c) == 'X')
                     {
                         Box.BackColor = Color.Green;
+                    }
+                    else //if (Char.ToUpper(c) == '+')
+                    {
+                        Box.BackColor = Color.Red;
                     }
                     Box.Size = new Size(BoxWidth, BoxWidth);
                     Box.Location = new Point(j * BoxWidth, i * BoxWidth);
@@ -66,11 +68,10 @@ namespace CommandUI
             Grid.Location = new Point(350, 15);
             Grid.Size = new Size(columns * BoxWidth, rows * BoxWidth);
             this.Controls.Add(Grid);
-            DrawLine(new Point(0, 0), new Point(0, 1), Grid);
         }
 
-
-        void DrawLine(Point begin, Point end, Panel Grid)
+        //example call: DrawLine(new Point(0, 0), new Point(0, 1));
+        void DrawLine(Point begin, Point end)
         {
             int BoxWidth = 40;
             int LineWidth = 4;
@@ -177,20 +178,24 @@ namespace CommandUI
 
         private void exerciseSelectorComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
+            TxtInput txtInput = new TxtInput();
+            List<string> stringGrid = new List<string>();
             switch (exerciseSelectorComboBox.SelectedIndex)
             {
                 case 0: //small
-                    // code block
+                    stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Small.txt");
                     break;
                 case 1: //average
-                    // code block
+                    stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Average.txt");
                     break;
                 case 2: //big
-                    // code block
+                    stringGrid = txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Big.txt");
                     break;
                 default:
                     break;
             }
+            this.Controls.Remove(Grid);
+            CreateGrid(stringGrid);
         }
 
 
