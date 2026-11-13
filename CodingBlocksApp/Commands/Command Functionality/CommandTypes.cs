@@ -13,9 +13,22 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             turnLeft = left;
         }
 
-        public void Execute(World world)
+        public string Execute(Character character)
         {
-            world.TurnCharacter(turnLeft);
+            character.Turn(turnLeft);
+            return Label();
+        }
+
+        public string Label()
+        {
+            string direction = "right";
+
+            if (turnLeft)
+            {
+                direction = "left";
+            }
+
+            return "Turn " + direction;
         }
     }
 
@@ -27,47 +40,71 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             steps = amount;
         }
 
-        public void Execute(World world)
+        public string Execute(Character character)
         {
-            world.MoveCharacter(steps);
+           character.Move(steps);
+           return "Move " + steps;
         }
 
     }
 
-    public class RepeatCommand : CommandComposite
+    public class RepeatCommand : BaseRepeat
     {
         private int num;
-        public RepeatCommand(int number, List<Command> commandList)
+        public RepeatCommand(int number, List<Command> commandList) : base(commandList)
         {
             num = number;
 
             commands = commandList;
         }
 
-        public int RepeatsInList()
+        public override string Execute(Character character)
         {
-            int amount = 0;
-
-            foreach (Command command in commands)
-            {
-                if (command is RepeatCommand repeat)
-                {
-                    amount += 1 + repeat.RepeatsInList();
-                }
-            }
-
-            return amount;
-        }
-
-        public override void Execute(World world)
-        {
+            string commandLabels = string.Empty;
+            
             for (int i = 0; i < num; i++ )
             {
                 foreach (Command command in commands)
                 {
-                    command.Execute(world);
+                    commandLabels += command.Execute(character) + ", ";
                 }
             }
+
+            return commandLabels;
         }
+    }
+
+    public class RepeatUntilCommand : BaseRepeat
+    {
+        private string condition;
+
+        public RepeatUntilCommand(string cond, List<Command> commandList) : base(commandList)
+        {
+            commands = commandList;
+            condition = cond;
+        }
+
+        private bool ConditionMet()
+        {
+            // Check (with the character) if the condition has been met
+            return true;
+        }
+
+        public override string Execute(Character character)
+        {
+            string commandLabels = string.Empty;
+            
+            while (!ConditionMet()) 
+            {
+                foreach(Command command in commands)
+                {
+                    commandLabels += command.Execute(character) + ", ";
+                }
+            }
+
+            return commandLabels;
+        }
+
+
     }
 }

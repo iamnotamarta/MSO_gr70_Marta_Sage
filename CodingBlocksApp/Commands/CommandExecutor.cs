@@ -3,41 +3,46 @@ using CodingBlocksApp.Commands;
 using CodingBlocksApp.Commands.Command_Functionality;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 
 namespace CodingBlocksApp
 {
 
-    public class CommandExecutor
+    public class CommandExecutor : ICommandHandlerStrategy
     {
-        private List<Command> commands = new List<Command>();
+        //public List<Command> commands { get; private set; }
 
-        private Metrics metrics = new Metrics();
-
-        
-        public void AddCommand(Command command)
+        public CommandExecutor() 
         {
-            commands.Add(command);
-        }
-
-        public void GetTemplate()
-        {
-            ProgramTemplates templates = new ProgramTemplates();
-            commands = templates.GetRandomTemplate();
+            //commands = new List<Command>();
         }
 
 
-        public void ExecuteCommands(World world)
+        //public void AddCommand(Command command)
+        //{
+        //    commands.Add(command);
+        //}
+
+        //public void GetTemplate()
+        //{
+        //    ProgramTemplates templates = new ProgramTemplates();
+        //    commands = templates.GetRandomTemplate();
+        //}
+
+
+        public string UseCommands(List<Command> commands, Character character)
         {
+            string output = string.Empty;
+
             foreach (Command command in commands)
             {
-                command.Execute(world);
+                output += command.Execute(character) + ", ";
             }
-        }
 
-        public int[] GetMetrics()
-        {
-            return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
+            string endState = Environment.NewLine + "End state (" + character.Position.X + ", " + character.Position.Y + ") facing " + character.Orientation;
+
+            return output + endState;
         }
     }
 }

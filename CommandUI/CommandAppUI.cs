@@ -1,6 +1,8 @@
 using CodingBlocksApp;
 using CodingBlocksApp.Output;
 using System.DirectoryServices;
+using CodingBlocksApp.Commands;
+using CodingBlocksApp.Output;
 using System.Linq.Expressions;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -9,6 +11,9 @@ namespace CommandUI
     public partial class CommandAppUI : Form
     {
         TxtInput txtInput = new TxtInput();
+        CommandHandler commandHandler = new CommandHandler();
+        Character character = new Character(new Point(0, 0), Facing.east);
+        
         public CommandAppUI()
         {
             InitializeComponent();
@@ -29,6 +34,12 @@ namespace CommandUI
             //CreateGrid();
             if (!CheckCommandBox())
                 return;
+
+            commandHandler.SetStrategy(new CommandExecutor());
+            TxtInput txtInput = new TxtInput();
+            List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
+            string output = commandHandler.StartCommands(commandStrings, character);
+            ShowOutput(output);
         }
 
         private void CreateGrid(List<string> stringGrid)
@@ -159,6 +170,12 @@ namespace CommandUI
         {
             if (!CheckCommandBox())
                 return;
+
+            commandHandler.SetStrategy(new Metrics());
+            TxtInput txtInput = new TxtInput();
+            List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
+            string output = commandHandler.StartCommands(commandStrings, character);
+            ShowOutput(output);
         }
 
         private void outBox_TextChanged(object sender, EventArgs e)
@@ -184,10 +201,18 @@ namespace CommandUI
                     break;
                 case 3:
                     // code block
+                    commandsBox.Text = "";
                     commandsBox.ReadOnly = false;
-                    string commandStringList;
+                    List<string> commandStringList;
                     PickFile(out commandStringList);
-                    commandsBox.Text = commandStringList;
+                    string display = "";
+                    foreach (string commandString in commandStringList)
+                    {
+                        //display += commandString + "\n";
+                        commandsBox.AppendText(commandString);
+                        commandsBox.AppendText(Environment.NewLine);
+                    }
+                    //commandsBox.Text = display;
                     break;
                 default:
                     commandsBox.ReadOnly = false;
@@ -198,9 +223,9 @@ namespace CommandUI
 
 
         //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
-        private void PickFile(out string content)
+        private void PickFile(out List<string> content)
         {
-            var fileContent = string.Empty;
+            var fileContent = new List<string>();
             var filePath = string.Empty;
 
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
@@ -215,12 +240,14 @@ namespace CommandUI
                     filePath = openFileDialog.FileName;
 
                     //Read the contents of the file into a stream
-                    var fileStream = openFileDialog.OpenFile();
+                    /*var fileStream = openFileDialog.OpenFile();
 
                     using (StreamReader reader = new StreamReader(fileStream))
                     {
                         fileContent = reader.ReadToEnd();
-                    }
+                    }*/
+                    TxtInput txtInput = new TxtInput();
+                    fileContent = txtInput.ReadInput(filePath);
                 }
             }
 
@@ -256,6 +283,13 @@ namespace CommandUI
 
 
 
+
+
+
+        private void ShowOutput(string output)
+        {
+            outBox.Text = output;
+        }
 
 
     }

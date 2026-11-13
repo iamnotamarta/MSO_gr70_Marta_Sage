@@ -7,9 +7,9 @@ namespace CodingBlocksApp
 {
     public class ProgramTemplates
     {
-        private Random random = new Random();
+        private readonly Random random = new Random();
 
-        private List<Command> easyTemplate = new List<Command> { new MoveCommand(10),
+        private readonly List<Command> easyTemplate = new List<Command> { new MoveCommand(10),
                                                              new TurnCommand(false),
                                                              new MoveCommand(10),
                                                              new TurnCommand(false),
@@ -18,10 +18,10 @@ namespace CodingBlocksApp
                                                              new MoveCommand(10),
                                                              new TurnCommand(false) };
 
-        private List<Command> mediumTemplate = new List<Command> { new RepeatCommand(4, new List<Command> { new MoveCommand(10), 
+        private readonly List<Command> mediumTemplate = new List<Command> { new RepeatCommand(4, new List<Command> { new MoveCommand(10), 
                                                                                                             new TurnCommand(false) }) };
 
-        private List<Command> hardTemplate = new List<Command> { new MoveCommand(5),
+        private readonly List<Command> hardTemplate = new List<Command> { new MoveCommand(5),
                                                                  new TurnCommand(true),
                                                                  new TurnCommand(true),
                                                                  new MoveCommand(3),
