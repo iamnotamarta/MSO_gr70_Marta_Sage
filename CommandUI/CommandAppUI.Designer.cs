@@ -36,6 +36,7 @@ namespace CommandUI
             outBox = new TextBox();
             programSelectorComboBox = new ComboBox();
             exerciseSelectorComboBox = new ComboBox();
+            exportButton = new Button();
             CreateGrid(txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt"));
             DrawCharacter(new Point(0, 0), CodingBlocksApp.Facing.south);
             SuspendLayout();
@@ -103,11 +104,22 @@ namespace CommandUI
             exerciseSelectorComboBox.Text = "Select Exercise";
             exerciseSelectorComboBox.SelectedIndexChanged += exerciseSelectorComboBox_SelectedIndexChanged;
             // 
+            // exportButton
+            // 
+            exportButton.Location = new Point(11, 46);
+            exportButton.Name = "exportButton";
+            exportButton.Size = new Size(130, 29);
+            exportButton.TabIndex = 6;
+            exportButton.Text = "Export Program";
+            exportButton.UseVisualStyleBackColor = true;
+            exportButton.Click += exportButton_Click;
+            // 
             // CommandAppUI
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(exportButton);
             Controls.Add(exerciseSelectorComboBox);
             Controls.Add(programSelectorComboBox);
             Controls.Add(outBox);
@@ -132,5 +144,6 @@ namespace CommandUI
         private Panel Grid;
         private Panel Character;
         private Panel NextStep;
+        private Button exportButton;
     }
 }

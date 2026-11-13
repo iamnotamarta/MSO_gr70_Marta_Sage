@@ -13,7 +13,7 @@ namespace CommandUI
         TxtInput txtInput = new TxtInput();
         CommandHandler commandHandler = new CommandHandler();
         Character character = new Character(new Point(0, 0), Facing.east);
-        
+
         public CommandAppUI()
         {
             InitializeComponent();
@@ -254,6 +254,40 @@ namespace CommandUI
             content = fileContent;
         }
 
+        void SaveFile(List<string> stringList)
+        {
+            string filePath = string.Empty;
+
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.InitialDirectory = "c:\\";
+                saveFileDialog.Filter = "txt files (*.txt)|*.txt";
+                saveFileDialog.FilterIndex = 1;
+                saveFileDialog.RestoreDirectory = true;
+                saveFileDialog.DefaultExt = "txt";
+                saveFileDialog.AddExtension = true;
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    filePath = saveFileDialog.FileName;
+
+                    using (StreamWriter writer = new StreamWriter(filePath))
+                    {
+                        foreach (string row in stringList)
+                        {
+                            writer.WriteLine(row);
+                        }
+                    }
+
+                    MessageBox.Show(
+                        "File successfully exported!",
+                        "Export successful",
+                        MessageBoxButtons.OK
+                    );
+                }
+            }
+        }
+
         private void exerciseSelectorComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             List<string> stringGrid = new List<string>();
@@ -289,6 +323,32 @@ namespace CommandUI
         private void ShowOutput(string output)
         {
             outBox.Text = output;
+        }
+
+        private void exportButton_Click(object sender, EventArgs e)
+        {
+            string filePath = string.Empty;
+
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.InitialDirectory = "c:\\";
+                saveFileDialog.Filter = "txt files (*.txt)|*.txt";
+                saveFileDialog.FilterIndex = 1;
+                saveFileDialog.RestoreDirectory = true;
+                saveFileDialog.DefaultExt = "txt";
+                saveFileDialog.AddExtension = true;
+                saveFileDialog.FileName = "MyProgram";
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    filePath = saveFileDialog.FileName;
+
+                    using (StreamWriter writer = new StreamWriter(filePath))
+                    {
+                        writer.Write(commandsBox.Text);
+                    }
+                }
+            }
         }
 
 
