@@ -8,8 +8,6 @@ namespace CodingBlocksApp.Output
     {
         public override List<string> ReadInput(string path)
         {
-            //path = "../../../" + path;
-
             List<string> text = new List<string>();
 
             StreamReader reader = new StreamReader(path);
@@ -20,6 +18,8 @@ namespace CodingBlocksApp.Output
             {
                 text.Add(line);
             }
+
+            reader.Close();
 
             return text;
         }

@@ -7,15 +7,22 @@ namespace CodingBlocksApp.Commands
 {
     public class Metrics : ICommandHandlerStrategy
     {
-        private readonly List<Command> commands = new List<Command>();
+        //private readonly List<Command> commands = new List<Command>();
         
-        public void UseCommands()
+        public string UseCommands(List<Command> commands)
         {
             int lines = GetNumCommands(commands);
             int repeats = GetNumRepeats(commands);
             int nesting = GetMaxNesting(commands);
+
+            string output = "Number of commands: " + lines + Environment.NewLine
+                + "Number of repeats: " + repeats + Environment.NewLine
+                + "Max nesting: " + nesting + Environment.NewLine;
+
+            return output;
         }
-        
+
+           
         public int GetNumCommands(List<Command> commands)
         {
             int num = 0;
@@ -73,9 +80,9 @@ namespace CodingBlocksApp.Commands
             return max;
         }
 
-        public void AddCommand(Command command)
-        {
-            commands.Add(command);
-        }
+        //public void AddCommand(Command command)
+        //{
+        //    commands.Add(command);
+        //}
     }
 }

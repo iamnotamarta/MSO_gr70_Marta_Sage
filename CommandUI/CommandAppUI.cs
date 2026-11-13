@@ -31,6 +31,10 @@ namespace CommandUI
                 return;
 
             commandHandler.SetStrategy(new CommandExecutor());
+            List<string> commandStrings;
+            PickFile(out commandStrings);
+            string output = commandHandler.startCommands(commandStrings);
+            ShowOutput(output);
         }
 
         void CreateGrid()
@@ -57,7 +61,11 @@ namespace CommandUI
             if (!CheckCommandBox())
                 return;
 
-            commandHandler = new CommandHandler();
+            commandHandler.SetStrategy(new Metrics());
+            List<string> commandStrings;
+            PickFile(out commandStrings);
+            string output = commandHandler.startCommands(commandStrings);
+            ShowOutput(output);
         }
 
         private void outBox_TextChanged(object sender, EventArgs e)
@@ -133,6 +141,13 @@ namespace CommandUI
             }
 
             content = fileContent;
+        }
+
+
+
+        private void ShowOutput(string output)
+        {
+            outBox.Text = output;
         }
 
 

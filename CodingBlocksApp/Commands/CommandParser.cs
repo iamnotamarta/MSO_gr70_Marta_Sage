@@ -7,16 +7,17 @@ namespace CodingBlocksApp
 {
     public class CommandParser
     {
-        private readonly CommandExecutor executor;
+        //private readonly CommandExecutor executor;
 
-        public CommandParser(CommandExecutor commandExecutor)
+        //public CommandParser(CommandExecutor commandExecutor)
+        //{
+        //    executor = commandExecutor;
+        //}
+
+
+        public List<Command> ConvertStrings(List<string> list)
         {
-            executor = commandExecutor;
-        }
-
-
-        public void ConvertStrings(List<string> list)
-        {
+            List<Command> commands = new List<Command>();
             int index = 0;
 
             while (index < list.Count)
@@ -26,16 +27,19 @@ namespace CodingBlocksApp
 
                 switch (words[0])
                 {
-                    case "Move": { executor.AddCommand(new MoveCommand(int.Parse(words[1]))); } break;
+                    case "Move": { //executor.AddCommand(new MoveCommand(int.Parse(words[1])));
+                                   commands.Add(new MoveCommand(int.Parse(words[1]))); } break;
                     case "Turn":
                         {
                             if (words[1] == "left")
                             {
-                                executor.AddCommand(new TurnCommand(true));
+                                //executor.AddCommand(new TurnCommand(true));
+                                commands.Add(new TurnCommand(true));
                             }
                             else
                             {
-                                executor.AddCommand(new TurnCommand(false));
+                                //executor.AddCommand(new TurnCommand(false));
+                                commands.Add(new TurnCommand(true));
                             }
                         }
                         break;
@@ -47,7 +51,8 @@ namespace CodingBlocksApp
 
                             index += repeat.Length();
 
-                            executor.AddCommand(repeat);
+                            //executor.AddCommand(repeat);
+                            commands.Add(repeat);
                         }
                         break;
                     case "RepeatUntil":
@@ -58,7 +63,8 @@ namespace CodingBlocksApp
 
                             index += repeatUntil.Length();
 
-                            executor.AddCommand(repeatUntil);
+                            //executor.AddCommand(repeatUntil);
+                            commands.Add(repeatUntil);
                         }
                         break;
                     default: 
@@ -69,6 +75,8 @@ namespace CodingBlocksApp
 
                 index++;
             }
+
+            return commands;
         }
 
         public void InterpretRepeat(BaseRepeat command, List<string> list, int startingIndex, int depth)

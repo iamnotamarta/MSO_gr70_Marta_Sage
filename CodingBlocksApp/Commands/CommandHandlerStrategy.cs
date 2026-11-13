@@ -6,6 +6,6 @@ namespace CodingBlocksApp
 {
     public interface ICommandHandlerStrategy
     {
-        public void UseCommands() { }
+        public string UseCommands(List<Command> commands);
     }
 }

@@ -10,31 +10,47 @@ namespace CodingBlocksApp
 
     public class CommandExecutor : ICommandHandlerStrategy
     {
-        public List<Command> commands { get; private set; }
+        //public List<Command> commands { get; private set; }
 
         public CommandExecutor() 
         {
-            commands = new List<Command>();
+            //commands = new List<Command>();
         }
 
-        
-        public void AddCommand(Command command)
-        {
-            commands.Add(command);
-        }
 
-        public void GetTemplate()
-        {
-            ProgramTemplates templates = new ProgramTemplates();
-            commands = templates.GetRandomTemplate();
-        }
+        //public void AddCommand(Command command)
+        //{
+        //    commands.Add(command);
+        //}
 
-        public void UseCommands(World world)
+        //public void GetTemplate()
+        //{
+        //    ProgramTemplates templates = new ProgramTemplates();
+        //    commands = templates.GetRandomTemplate();
+        //}
+
+        public string UseCommands(List<Command> commands, World world)
         {
+            string output = "Run";
+            
             foreach (Command command in commands)
             {
                 command.Execute(world);
             }
+
+            return output;
+        }
+
+        public string UseCommands(List<Command> commands)
+        {
+            string output = "Run";
+
+            foreach (Command command in commands)
+            {
+                // Execute the commands
+            }
+
+            return output;
         }
     }
 }
