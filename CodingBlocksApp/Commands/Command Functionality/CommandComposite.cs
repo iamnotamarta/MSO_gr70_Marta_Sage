@@ -4,9 +4,14 @@ using System.Text;
 
 namespace CodingBlocksApp.Commands.Command_Functionality
 {
-    public abstract class CommandComposite : Command
+    public abstract class BaseRepeat : Command
     {
-        protected List<Command> commands = new List<Command>();
+        protected List<Command> commands;
+
+        public BaseRepeat(List<Command> commandList) 
+        {
+            commands = commandList;
+        }
 
         public void Add(Command command)
         {
@@ -24,9 +29,9 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             
             foreach (Command command in commands)
             {
-                if (command is CommandComposite comp)
+                if (command is BaseRepeat repeat)
                 {
-                    num += 1 + comp.Length();
+                    num += 1 + repeat.Length();
                 }
                 else
                 {
@@ -46,7 +51,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             {
                 num = 0;
 
-                if (command is CommandComposite comp)
+                if (command is BaseRepeat comp)
                 {
                     num += 1 + comp.Nesting();
 
@@ -60,12 +65,21 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return max;
         }
 
-        public virtual void Execute(World world)
+        public int RepeatsInList()
         {
+            int amount = 0;
+
             foreach (Command command in commands)
             {
-                command.Execute(world);
+                if (command is RepeatCommand repeat)
+                {
+                    amount += 1 + repeat.RepeatsInList();
+                }
             }
+
+            return amount;
         }
+
+        public abstract string Execute(Character character);
     }
 }

@@ -3,41 +3,28 @@ using CodingBlocksApp.Commands;
 using CodingBlocksApp.Commands.Command_Functionality;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 
 namespace CodingBlocksApp
 {
 
-    public class CommandExecutor
+    public class CommandExecutor : ICommandHandlerStrategy
     {
-        private List<Command> commands = new List<Command>();
-
-        private Metrics metrics = new Metrics();
-
-        
-        public void AddCommand(Command command)
+        public string UseCommands(List<Command> commands, Character character)
         {
-            commands.Add(command);
-        }
+            string output = string.Empty;
 
-        public void GetTemplate()
-        {
-            ProgramTemplates templates = new ProgramTemplates();
-            commands = templates.GetRandomTemplate();
-        }
-
-
-        public void ExecuteCommands(World world)
-        {
             foreach (Command command in commands)
             {
-                command.Execute(world);
+                output += command.Execute(character) + ", ";
             }
-        }
 
-        public int[] GetMetrics()
-        {
-            return new int[] { metrics.GetNumCommands(commands), metrics.GetNumRepeats(commands), metrics.GetMaxNesting(commands) };
+            output = output.Trim(new char[] { ' ', ',' }) + ".";
+
+            string endState = Environment.NewLine + "End state (" + character.Position.X + ", " + character.Position.Y + ") facing " + character.Orientation;
+
+            return output + endState;
         }
     }
 }
