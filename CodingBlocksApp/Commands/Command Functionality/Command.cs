@@ -6,7 +6,7 @@ namespace CodingBlocksApp
 {
     public interface Command
     {
-        public void Execute(World world);
+        public void Execute(Character character);
     }
 
 }

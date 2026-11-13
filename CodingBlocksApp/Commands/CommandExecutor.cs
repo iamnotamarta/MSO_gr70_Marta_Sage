@@ -29,13 +29,13 @@ namespace CodingBlocksApp
         //    commands = templates.GetRandomTemplate();
         //}
 
-        public string UseCommands(List<Command> commands, World world)
+        public string UseCommands(List<Command> commands, Character character)
         {
             string output = "Run";
             
             foreach (Command command in commands)
             {
-                command.Execute(world);
+                command.Execute(character);
             }
 
             return output;

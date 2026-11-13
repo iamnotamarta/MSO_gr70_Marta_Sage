@@ -80,11 +80,11 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return amount;
         }
 
-        public virtual void Execute(World world)
+        public virtual void Execute(Character character)
         {
             foreach (Command command in commands)
             {
-                command.Execute(world);
+                command.Execute(character);
             }
         }
     }

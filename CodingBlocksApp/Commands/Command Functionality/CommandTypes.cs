@@ -13,9 +13,9 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             turnLeft = left;
         }
 
-        public void Execute(World world)
+        public void Execute(Character character)
         {
-            world.TurnCharacter(turnLeft);
+            character.Turn(turnLeft);
         }
     }
 
@@ -27,9 +27,9 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             steps = amount;
         }
 
-        public void Execute(World world)
+        public void Execute(Character character)
         {
-            world.MoveCharacter(steps);
+           character.Move(steps);
         }
 
     }
@@ -44,13 +44,13 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             commands = commandList;
         }
 
-        public override void Execute(World world)
+        public override void Execute(Character character)
         {
             for (int i = 0; i < num; i++ )
             {
                 foreach (Command command in commands)
                 {
-                    command.Execute(world);
+                    command.Execute(character);
                 }
             }
         }
@@ -72,13 +72,13 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return false;
         }
 
-        public void Execute(World world)
+        public void Execute(Character character)
         {
             while (!ConditionMet()) 
             {
                 foreach(Command command in commands)
                 {
-                    command.Execute(world);
+                    command.Execute(character);
                 }
             }
         }
