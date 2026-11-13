@@ -23,5 +23,19 @@ namespace CodingBlocksApp.Output
 
             return text;
         }
+
+        public List<string> stringToList(string str)
+        {
+            List<string> stringList = (str.Split(Environment.NewLine)).ToList();
+
+            stringList.RemoveAll(IsEmpty);
+
+            return stringList;
+        }
+
+        private bool IsEmpty(string str)
+        {
+            return str.Equals("");
+        }
     }
 }

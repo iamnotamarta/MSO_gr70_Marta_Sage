@@ -31,8 +31,8 @@ namespace CommandUI
                 return;
 
             commandHandler.SetStrategy(new CommandExecutor());
-            List<string> commandStrings;
-            PickFile(out commandStrings);
+            TxtInput txtInput = new TxtInput();
+            List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
             string output = commandHandler.startCommands(commandStrings);
             ShowOutput(output);
         }
@@ -62,8 +62,8 @@ namespace CommandUI
                 return;
 
             commandHandler.SetStrategy(new Metrics());
-            List<string> commandStrings;
-            PickFile(out commandStrings);
+            TxtInput txtInput = new TxtInput();
+            List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
             string output = commandHandler.startCommands(commandStrings);
             ShowOutput(output);
         }
