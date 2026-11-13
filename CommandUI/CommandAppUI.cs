@@ -1,3 +1,4 @@
+using System.DirectoryServices;
 using System.Linq.Expressions;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -65,7 +66,41 @@ namespace CommandUI
             Grid.Location = new Point(550, 50);
             Grid.Size = new Size(columns * BoxWidth, rows * BoxWidth);
             this.Controls.Add(Grid);
+            DrawLine(new Point(0, 0), new Point(0, 1), Grid);
         }
+
+
+        void DrawLine(Point begin, Point end, Panel Grid)
+        {
+            int BoxWidth = 40;
+            int LineWidth = 4;
+
+            //center of the begin cell
+            int beginX = begin.X * BoxWidth + BoxWidth / 2;
+            int beginY = begin.Y * BoxWidth + BoxWidth / 2;
+
+            //center of the end cell
+            int endX = end.X * BoxWidth + BoxWidth / 2;
+            int endY = end.Y * BoxWidth + BoxWidth / 2;
+
+            Panel line = new Panel();
+            line.BackColor = Color.Black;
+
+            if (beginX == endX) //vertical
+            {
+                line.Size = new Size(LineWidth, Math.Abs(endY - beginY));
+                line.Location = new Point(beginX - LineWidth / 2, Math.Min(beginY, endY));
+            }
+            else if (beginY == endY) //horizontal
+            {
+                line.Size = new Size(Math.Abs(endX - beginX), LineWidth);
+                line.Location = new Point(Math.Min(beginX, endX), beginY - LineWidth / 2);
+            }
+
+            Grid.Controls.Add(line);
+            line.BringToFront();
+        }
+
 
 
         private void metrics_Click(object sender, EventArgs e)
