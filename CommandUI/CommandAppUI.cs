@@ -1,16 +1,7 @@
 using CodingBlocksApp;
 
-using System.DirectoryServices;
 using CodingBlocksApp.Commands;
 using CodingBlocksApp.Input;
-
-using CodingBlocksApp.Output;
-using System.DirectoryServices;
-using CodingBlocksApp.Commands;
-using CodingBlocksApp.Output;
-
-using System.Linq.Expressions;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace CommandUI
 {
