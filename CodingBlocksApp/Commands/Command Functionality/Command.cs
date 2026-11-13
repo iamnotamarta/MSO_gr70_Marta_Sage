@@ -5,8 +5,8 @@ using System.Text;
 namespace CodingBlocksApp
 {
     public interface Command
-    {
-        public void Execute(Character character);
+    {   
+        public string Execute(Character character);
     }
 
 }

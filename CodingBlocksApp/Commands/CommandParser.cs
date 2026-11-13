@@ -39,7 +39,7 @@ namespace CodingBlocksApp
                             else
                             {
                                 //executor.AddCommand(new TurnCommand(false));
-                                commands.Add(new TurnCommand(true));
+                                commands.Add(new TurnCommand(false));
                             }
                         }
                         break;
@@ -108,7 +108,7 @@ namespace CodingBlocksApp
                         {
                             RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]), []);
 
-                            InterpretRepeat(repeat, list, index + 1, depth + 4);
+                            InterpretRepeat(repeat, list, index, depth + 4);
 
                             index += repeat.Length();
 
@@ -119,7 +119,7 @@ namespace CodingBlocksApp
                         {
                             RepeatUntilCommand repeatUntil = new RepeatUntilCommand(words[1], []);
 
-                            InterpretRepeat(repeatUntil, list, index + 1, depth + 4);
+                            InterpretRepeat(repeatUntil, list, index, depth + 4);
 
                             index += repeatUntil.Length();
 

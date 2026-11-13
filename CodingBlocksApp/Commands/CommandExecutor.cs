@@ -3,6 +3,7 @@ using CodingBlocksApp.Commands;
 using CodingBlocksApp.Commands.Command_Functionality;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Text;
 
 namespace CodingBlocksApp
@@ -29,28 +30,19 @@ namespace CodingBlocksApp
         //    commands = templates.GetRandomTemplate();
         //}
 
+
         public string UseCommands(List<Command> commands, Character character)
         {
-            string output = "Run";
-            
-            foreach (Command command in commands)
-            {
-                command.Execute(character);
-            }
-
-            return output;
-        }
-
-        public string UseCommands(List<Command> commands)
-        {
-            string output = "Run";
+            string output = string.Empty;
 
             foreach (Command command in commands)
             {
-                // Execute the commands
+                output += command.Execute(character) + ", ";
             }
 
-            return output;
+            string endState = Environment.NewLine + "End state (" + character.Position.X + ", " + character.Position.Y + ") facing " + character.Orientation;
+
+            return output + endState;
         }
     }
 }

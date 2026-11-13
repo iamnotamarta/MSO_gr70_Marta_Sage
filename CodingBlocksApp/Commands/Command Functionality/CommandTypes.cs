@@ -13,9 +13,22 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             turnLeft = left;
         }
 
-        public void Execute(Character character)
+        public string Execute(Character character)
         {
             character.Turn(turnLeft);
+            return Label();
+        }
+
+        public string Label()
+        {
+            string direction = "right";
+
+            if (turnLeft)
+            {
+                direction = "left";
+            }
+
+            return "Turn " + direction;
         }
     }
 
@@ -27,9 +40,10 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             steps = amount;
         }
 
-        public void Execute(Character character)
+        public string Execute(Character character)
         {
            character.Move(steps);
+           return "Move " + steps;
         }
 
     }
@@ -44,15 +58,19 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             commands = commandList;
         }
 
-        public override void Execute(Character character)
+        public override string Execute(Character character)
         {
+            string commandLabels = string.Empty;
+            
             for (int i = 0; i < num; i++ )
             {
                 foreach (Command command in commands)
                 {
-                    command.Execute(character);
+                    commandLabels += command.Execute(character) + ", ";
                 }
             }
+
+            return commandLabels;
         }
     }
 
@@ -69,18 +87,22 @@ namespace CodingBlocksApp.Commands.Command_Functionality
         private bool ConditionMet()
         {
             // Check (with the character) if the condition has been met
-            return false;
+            return true;
         }
 
-        public void Execute(Character character)
+        public override string Execute(Character character)
         {
+            string commandLabels = string.Empty;
+            
             while (!ConditionMet()) 
             {
                 foreach(Command command in commands)
                 {
-                    command.Execute(character);
+                    commandLabels += command.Execute(character) + ", ";
                 }
             }
+
+            return commandLabels;
         }
 
 
