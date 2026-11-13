@@ -10,13 +10,13 @@ namespace CodingBlocksApp
         private readonly Random random = new Random();
 
 
-        private readonly List<string> beginnerTemplate1 = new List<string> { "Move 10",
+        private readonly List<string> beginnerTemplate1 = new List<string> { "Move 9",
                                                                              "Turn right",
-                                                                             "Move 10",
+                                                                             "Move 9",
                                                                              "Turn right",
-                                                                             "Move 10",
+                                                                             "Move 9",
                                                                              "Turn right",
-                                                                             "Move 10",
+                                                                             "Move 9",
                                                                              "Turn right" };
 
         private readonly List<string> beginnerTemplate2 = new List<string> { "Turn right",
@@ -34,11 +34,11 @@ namespace CodingBlocksApp
 
 
         private readonly List<string> advancedTemplate1 = new List<string> { "Repeat 4 times",
-                                                                             "    Move 10",
+                                                                             "    Move 9",
                                                                              "    Turn right" };
 
         private readonly List<string> advancedTemplate2 = new List<string> { "RepeatUntil WallAhead",
-                                                                             "    Move 10",
+                                                                             "    Move 2",
                                                                              "    Turn right" };
 
         private readonly List<string> advancedTemplate3 = new List<string> { "Move 2",
