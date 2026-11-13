@@ -22,6 +22,7 @@ namespace CommandUI
 
         private void run_Click(object sender, EventArgs e)
         {
+            CreateGrid();
             if (!CheckCommandBox())
                 return;
         }
@@ -29,19 +30,41 @@ namespace CommandUI
         void CreateGrid()
         {
             Panel Grid = new Panel();
-            List<string> stringGrid = new List<string>();
+            //List<string> stringGrid = new List<string>();
+            List<string> stringGrid = ["oo+++", "+oo++", "++o++", "++o++", "++oox"];
             int rows = stringGrid.Count;
+            int columns = stringGrid[0].Length;
 
-            int collums = 0;
-            foreach (char c in stringGrid[0])
+            int BoxWidth = 40;
+
+            for (int i = 0; i < rows; i++)
             {
-                collums++;
+                int j = 0;
+                foreach (char c in stringGrid[i])
+                {
+                    Panel Box = new Panel();
+                    if (Char.ToUpper(c) == 'O')
+                    {
+                        Box.BackColor = Color.Gray;
+                    }
+                    else if (Char.ToUpper(c) == '+')
+                    {
+                        Box.BackColor = Color.Red;
+                    }
+                    else if (Char.ToUpper(c) == 'X')
+                    {
+                        Box.BackColor = Color.Green;
+                    }
+                    Box.Size = new Size(BoxWidth, BoxWidth);
+                    Box.Location = new Point(j * BoxWidth, i * BoxWidth);
+                    Grid.Controls.Add(Box);
+                    j++;
+                }
             }
-            this.Controls.Add(Grid);
-            Grid.Size = new Size(collums, rows);
-
             
-
+            Grid.Location = new Point(550, 50);
+            Grid.Size = new Size(columns * BoxWidth, rows * BoxWidth);
+            this.Controls.Add(Grid);
         }
 
 

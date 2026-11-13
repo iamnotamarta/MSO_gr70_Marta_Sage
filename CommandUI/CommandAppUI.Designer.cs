@@ -97,8 +97,9 @@
             Controls.Add(commandsBox);
             Controls.Add(metrics);
             Controls.Add(run);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "CommandAppUI";
-            Text = "WOAH SUPER COOL UI";
+            Text = "Lowkey don't know what to put here so enjoy????";
             ResumeLayout(false);
             PerformLayout();
         }
