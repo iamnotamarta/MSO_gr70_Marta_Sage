@@ -31,7 +31,7 @@ namespace CommandUI
                 return;
         }
 
-        void CreateGrid(List<string> stringGrid)
+        private void CreateGrid(List<string> stringGrid)
         {
             this.Controls.Remove(Grid); //removes previous grid
             Grid = new Panel();
@@ -73,7 +73,7 @@ namespace CommandUI
         }
 
         //example call: DrawLine(new Point(0, 0), new Point(0, 1));
-        void DrawLine(Point begin, Point end)
+        private void DrawLine(Point begin, Point end)
         {
             int BoxWidth = 40;
             int LineWidth = 4;
@@ -198,7 +198,7 @@ namespace CommandUI
 
 
         //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
-        void PickFile(out string content)
+        private void PickFile(out string content)
         {
             var fileContent = string.Empty;
             var filePath = string.Empty;

@@ -35,7 +35,6 @@ namespace CommandUI
             commandsBox = new TextBox();
             outBox = new TextBox();
             programSelectorComboBox = new ComboBox();
-            openFileDialog = new OpenFileDialog();
             exerciseSelectorComboBox = new ComboBox();
             CreateGrid(txtInput.ReadInput("../../../../CodingBlocksApp/Txt files/Grids/Empty.txt"));
             DrawCharacter(new Point(0, 0), CodingBlocksApp.Facing.south);
@@ -129,7 +128,6 @@ namespace CommandUI
         private TextBox commandsBox;
         private TextBox outBox;
         private ComboBox programSelectorComboBox;
-        private OpenFileDialog openFileDialog;
         private ComboBox exerciseSelectorComboBox;
         private Panel Grid;
         private Panel Character;
