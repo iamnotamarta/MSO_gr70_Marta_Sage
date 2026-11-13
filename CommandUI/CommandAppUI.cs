@@ -91,6 +91,7 @@ namespace CommandUI
                     break;
                 case 3:
                     // code block
+                    commandsBox.Text = "";
                     commandsBox.ReadOnly = false;
                     List<string> commandStringList;
                     PickFile(out commandStringList);
