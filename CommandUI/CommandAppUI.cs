@@ -33,7 +33,7 @@ namespace CommandUI
             commandHandler.SetStrategy(new CommandExecutor());
             TxtInput txtInput = new TxtInput();
             List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
-            string output = commandHandler.startCommands(commandStrings);
+            string output = commandHandler.StartCommands(commandStrings);
             ShowOutput(output);
         }
 
@@ -64,7 +64,7 @@ namespace CommandUI
             commandHandler.SetStrategy(new Metrics());
             TxtInput txtInput = new TxtInput();
             List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
-            string output = commandHandler.startCommands(commandStrings);
+            string output = commandHandler.StartCommands(commandStrings);
             ShowOutput(output);
         }
 

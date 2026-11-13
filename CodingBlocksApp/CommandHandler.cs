@@ -13,7 +13,7 @@ namespace CodingBlocksApp
             handlerStrategy = strategy;
         }
 
-        public string startCommands(List<string> stringList)
+        public string StartCommands(List<string> stringList)
         {
             CommandParser parser = new CommandParser();
             List<Command> commandList = parser.ConvertStrings(stringList);
