@@ -12,6 +12,7 @@ namespace CommandUI
         TxtInput txtInput = new TxtInput();
         CommandHandler commandHandler = new CommandHandler();
         Character character = new Character(new Point(0, 0), Facing.east);
+        ProgramTemplates templates = new ProgramTemplates();
         
         public CommandAppUI()
         {
@@ -182,39 +183,44 @@ namespace CommandUI
 
         private void programSelectorComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {   //not that good according to open/closed
+            List<string> commandStringList = [];
+
+
+
             switch (programSelectorComboBox.SelectedIndex)
             {
                 case 0:
-                    commandsBox.ReadOnly = true;
                     // code block
+                    commandsBox.Text = "";
+                    commandsBox.ReadOnly = false;
+                    commandStringList = templates.GetBeginnerTemplate();
                     break;
                 case 1:
-                    commandsBox.ReadOnly = true;
-                    // code block
+                    commandsBox.Text = "";
+                    commandsBox.ReadOnly = false;
+                    commandStringList = templates.GetAdvancedTemplate();
                     break;
                 case 2:
-                    commandsBox.ReadOnly = true;
-                    // code block
+                    commandsBox.Text = "";
+                    commandsBox.ReadOnly = false;
+                    commandStringList = templates.GetExpertTemplate();
                     break;
                 case 3:
                     // code block
                     commandsBox.Text = "";
                     commandsBox.ReadOnly = false;
-                    List<string> commandStringList;
                     PickFile(out commandStringList);
-                    string display = "";
-                    foreach (string commandString in commandStringList)
-                    {
-                        //display += commandString + "\n";
-                        commandsBox.AppendText(commandString);
-                        commandsBox.AppendText(Environment.NewLine);
-                    }
-                    //commandsBox.Text = display;
                     break;
                 default:
                     commandsBox.ReadOnly = false;
                     // code block
                     break;
+            }
+
+            foreach (string commandString in commandStringList)
+            {
+                commandsBox.AppendText(commandString);
+                commandsBox.AppendText(Environment.NewLine);
             }
         }
 
@@ -235,14 +241,6 @@ namespace CommandUI
                 {
                     //Get the path of specified file
                     filePath = openFileDialog.FileName;
-
-                    //Read the contents of the file into a stream
-                    /*var fileStream = openFileDialog.OpenFile();
-
-                    using (StreamReader reader = new StreamReader(fileStream))
-                    {
-                        fileContent = reader.ReadToEnd();
-                    }*/
 
                     fileContent = txtInput.ReadInput(filePath);
                 }
