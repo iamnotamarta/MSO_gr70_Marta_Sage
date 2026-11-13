@@ -10,6 +10,7 @@ namespace CodingBlocksApp
         private int Width;
         private int Height;
         public bool[,] CanWalkThere { get; private set; }
+        public Point Finish { get; private set; }
 
         public Grid(int width, int height)
         {
@@ -40,6 +41,11 @@ namespace CodingBlocksApp
                 MessageBox.Show($"Can't walk there mate! {pos}", "Exception Thrown");
             }
             return CanWalk;
+        }
+
+        public void SetFinish(Point finish)
+        {
+            Finish = finish;
         }
 
     }

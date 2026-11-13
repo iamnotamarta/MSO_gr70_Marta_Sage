@@ -48,6 +48,8 @@ namespace CommandUI
                 DrawLine(a, b);
                 pair++;
             }
+            if (character.Position == character.Grid.Finish)
+                MessageBox.Show($"YOU REACHED THE FINISH", "You're my little pogchamp");
         }
 
         private void CreateGrid(List<string> stringGrid)
@@ -80,6 +82,7 @@ namespace CommandUI
                     {
                         Box.BackColor = Color.Green;
                         character.Grid.SetSafeWalkingSpot(j, i);
+                        character.Grid.SetFinish(new Point(j, i));
                     }
                     else //if (Char.ToUpper(c) == '+')
                     {
@@ -302,7 +305,6 @@ namespace CommandUI
 
             using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
-                saveFileDialog.InitialDirectory = "c:\\";
                 saveFileDialog.Filter = "txt files (*.txt)|*.txt";
                 saveFileDialog.FilterIndex = 1;
                 saveFileDialog.RestoreDirectory = true;
