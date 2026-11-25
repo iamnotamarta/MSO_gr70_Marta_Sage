@@ -30,28 +30,31 @@ namespace CodingBlocksApp
 
         public void Move(int steps)
         {
-            Point TempPos = new Point(Position.X, Position.Y);
-            switch (Orientation)
+            for (int step = 0; step < steps; step++)
             {
-                case (Facing.north):
-                    TempPos.Y -= steps; break;
-                case (Facing.east):
-                    TempPos.X += steps; break;
-                case (Facing.south):
-                    TempPos.Y += steps; break;
-                default:
-                    TempPos.X -= steps; break;
-            }
-
-            if (Grid.CheckWalkingSpot(TempPos))
-            {
-                Visited.Add(Position);
-                Position = TempPos;
-                Visited.Add(Position);
-            }
-            else
-            {
-                MessageBox.Show($"Can't walk there mate! {TempPos}", "Exception Thrown");
+                Point TempPos = new Point(Position.X, Position.Y);
+                switch (Orientation)
+                {
+                    case (Facing.north):
+                        TempPos.Y -= 1; break;
+                    case (Facing.east):
+                        TempPos.X += 1; break;
+                    case (Facing.south):
+                        TempPos.Y += 1; break;
+                    default:
+                        TempPos.X -= 1; break;
+                }
+                if (Grid.CheckWalkingSpot(TempPos))
+                {
+                    Visited.Add(Position);
+                    Position = TempPos;
+                    Visited.Add(Position);
+                }
+                else
+                {
+                    MessageBox.Show($"Can't walk there mate! {TempPos}", "Exception Thrown");
+                    return;
+                }
             }
         }
 
