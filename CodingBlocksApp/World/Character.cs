@@ -13,11 +13,14 @@ namespace CodingBlocksApp
         public Grid Grid;
         public List<Point> Visited { get; private set; }
 
+        private bool CanCommand;
+
         public Character(Point position, Facing orientation)
         {
             Position = position;
             Orientation = orientation;
             Visited = new List<Point>();
+            CanCommand = true;
         }
 
         public Character(Point position, Facing orientation, Grid grid)
@@ -26,10 +29,13 @@ namespace CodingBlocksApp
             Orientation = orientation;
             Grid = grid;
             Visited = new List<Point>();
+            CanCommand = true;
         }
 
         public void Move(int steps)
         {
+            if (!CanCommand)
+                return;
             for (int step = 0; step < steps; step++)
             {
                 Point TempPos = new Point(Position.X, Position.Y);
@@ -53,6 +59,7 @@ namespace CodingBlocksApp
                 else
                 {
                     MessageBox.Show($"Can't walk there mate! {TempPos}", "Exception Thrown");
+                    CanCommand = false;
                     return;
                 }
             }
@@ -60,6 +67,8 @@ namespace CodingBlocksApp
 
         public void Turn(bool turnLeft)
         {
+            if (!CanCommand)
+                return;
             if (turnLeft)
             {
                 if (Orientation != Facing.north)
