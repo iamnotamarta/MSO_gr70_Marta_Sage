@@ -117,7 +117,10 @@ namespace CodingBlocksApp
                         }
                         break;
                     default:
-                        { throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!"); }
+                        {
+                            //instead of crashing the program like so: throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!"); we will just show a message like this:
+                            MessageBox.Show("Command \"" + words[0] + "\" could not be recognized!", "Command not recognised");
+                        }
                         break;
                 }
 
