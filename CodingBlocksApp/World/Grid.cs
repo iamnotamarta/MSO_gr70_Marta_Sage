@@ -35,13 +35,26 @@ namespace CodingBlocksApp
             bool CanWalk = false;
             try
             {
+                if (ValidateBounds(pos))
+                    throw new OutOfGridException($"Can't walk there mate! {pos}\nDont leave the grid ;)"); //Out of grid bounds
                 CanWalk = CanWalkThere[pos.X, pos.Y];
+                if (!CanWalk)
+                    throw new InvalidGridPositionException($"Can't walk there mate! {pos}\nThe red squares can not be walked on ;)"); //bad square
+                return CanWalk;
             }
-            catch (IndexOutOfRangeException ex)
+            catch (OutOfGridException ex)
             {
-                MessageBox.Show($"Can't walk there mate! {pos}", "Exception Thrown");
+                return false;
             }
-            return CanWalk;
+            catch (InvalidGridPositionException ex)
+            {
+                return false;
+            }
+        }
+
+        public bool ValidateBounds(Point pos)
+        {
+            return pos.X < 0 || pos.Y < 0 || pos.X >= CanWalkThere.GetLength(0) || pos.Y >= CanWalkThere.GetLength(1);
         }
 
         public void SetFinish(Point finish)

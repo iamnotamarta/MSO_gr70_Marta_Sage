@@ -12,8 +12,7 @@ namespace CodingBlocksApp
         public Facing Orientation;
         public Grid Grid;
         public List<Point> Visited { get; private set; }
-
-        private bool CanCommand;
+        public bool CanCommand { get; private set; } //CanCommand is if the character is allowed to execute a command
 
         public Character(Point position, Facing orientation)
         {
@@ -58,7 +57,6 @@ namespace CodingBlocksApp
                 }
                 else
                 {
-                    MessageBox.Show($"Can't walk there mate! {TempPos}", "Exception Thrown");
                     CanCommand = false;
                     return;
                 }
