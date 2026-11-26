@@ -21,7 +21,7 @@ namespace CommandUI
         {
             if (commandsBox.Text == "")
             {
-                MessageBox.Show("No commands", "Error", MessageBoxButtons.OK);
+                MessageBox.Show("Command box is empty", "No commands", MessageBoxButtons.OK);
                 return false;
             }
             return true;
@@ -77,9 +77,19 @@ namespace CommandUI
             for (int i = 0; i < rows; i++)
             {
                 int j = 0;
-                foreach (char c in stringGrid[i])
+                //foreach (char c in stringGrid[i])
+                while(j < columns)
                 {
                     Panel Box = new Panel();
+                    char c = ' ';
+                    try
+                    { 
+                         c = stringGrid[i][j]; 
+                    }
+                    catch (IndexOutOfRangeException)
+                    {
+                        Box.BackColor = Color.Red; 
+                    }
                     if (Char.ToUpper(c) == 'O')
                     {
                         if ((i + j) % 2 == 0)
