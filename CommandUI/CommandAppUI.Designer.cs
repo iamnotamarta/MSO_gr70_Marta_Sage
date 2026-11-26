@@ -143,6 +143,7 @@ namespace CommandUI
         private Panel Grid;
         private Panel Character;
         private Panel NextStep;
+        HashSet<Panel> ExistingLines = new HashSet<Panel>();
         private Button exportButton;
     }
 }

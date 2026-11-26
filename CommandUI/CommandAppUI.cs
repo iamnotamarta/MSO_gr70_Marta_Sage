@@ -32,18 +32,27 @@ namespace CommandUI
             if (!CheckCommandBox())
                 return;
 
+            foreach (Panel line in ExistingLines)
+            {
+                Grid.Controls.Remove(line);
+            }
+            ExistingLines = new HashSet<Panel>();
             character = new Character(new Point(0, 0), Facing.east, character.Grid);
             commandHandler.SetStrategy(new CommandExecutor());
             List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
             string output = commandHandler.StartCommands(commandStrings, character);
             ShowOutput(output);
             DrawCharacter(character.Position, character.Orientation);
+
             int pair = 0;
             while(pair < character.Visited.Count / 2)
             {
                 Point a = character.Visited[2 * pair];
                 Point b = character.Visited[(2 * pair) + 1];
-                DrawLine(a, b);
+
+                DrawLine(a, b, out Panel NewLine);
+                ExistingLines.Add(NewLine);
+
                 pair++;
             }
             if (character.Position == character.Grid.Finish)
@@ -99,7 +108,7 @@ namespace CommandUI
         }
 
         //example call: DrawLine(new Point(0, 0), new Point(0, 1));
-        private void DrawLine(Point begin, Point end)
+        private void DrawLine(Point begin, Point end, out Panel line)
         {
             int BoxWidth = 40;
             int LineWidth = 4;
@@ -112,7 +121,7 @@ namespace CommandUI
             int endX = end.X * BoxWidth + BoxWidth / 2;
             int endY = end.Y * BoxWidth + BoxWidth / 2;
 
-            Panel line = new Panel();
+            /*Panel*/ line = new Panel();
             line.BackColor = Color.Black;
 
             if (beginX == endX) //vertical
