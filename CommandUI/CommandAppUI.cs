@@ -61,6 +61,9 @@ namespace CommandUI
 
         private void CreateGrid(List<string> stringGrid)
         {
+            if (stringGrid.Count() == 0)
+                return;
+
             this.Controls.Remove(Grid); //removes previous grid
             Grid = new Panel();
 
