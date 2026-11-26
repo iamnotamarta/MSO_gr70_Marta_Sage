@@ -1,13 +1,4 @@
-﻿using CodingBlocksApp.Commands;
-using CodingBlocksApp.Input;
-using System;
-using System.ComponentModel.Design;
-using System.Drawing;
-using System.Globalization;
-
-//using CommandUI;
-
-namespace CodingBlocksApp
+﻿namespace CodingBlocksApp
 {
     class IO
     {
