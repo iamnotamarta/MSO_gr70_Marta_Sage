@@ -1,6 +1,4 @@
-﻿
-
-namespace CodingBlocksApp
+﻿namespace CodingBlocksApp
 {
     public class InvalidSyntaxException : Exception
     {

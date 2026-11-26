@@ -76,7 +76,7 @@ namespace CodingBlocksApp
                     }
                     catch (InvalidSyntaxException) { }
                 }
-                catch (FormatException ex) 
+                catch (FormatException) 
                 {
                     try 
                     {
@@ -94,7 +94,15 @@ namespace CodingBlocksApp
                     }
                     catch (InvalidSyntaxException) { }
                 }
-
+                catch(OverflowException)
+                {
+                    try
+                    {
+                        string msg = $"The number: {words[1]} is too big to parse, the maximum is {Int32.MaxValue}";
+                        throw new InvalidSyntaxException(msg);
+                    }
+                    catch (InvalidSyntaxException) { }
+                }
                 index++;
             }
 
@@ -186,6 +194,15 @@ namespace CodingBlocksApp
                             msg += "\nUse 'Turn left' or 'Turn right'";
                         else if (words[0] == "Repeat")
                             msg += "\nUse 'Repeat n times' with n representing an integer";
+                        throw new InvalidSyntaxException(msg);
+                    }
+                    catch (InvalidSyntaxException) { }
+                }
+                catch (OverflowException)
+                {
+                    try
+                    {
+                        string msg = $"The number: {words[1]} is too big to parse, the maximum number is {Int32.MaxValue}";
                         throw new InvalidSyntaxException(msg);
                     }
                     catch (InvalidSyntaxException) { }
