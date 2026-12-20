@@ -46,7 +46,7 @@ namespace CodingBlocksApp
                         break;
                     case "RepeatUntil":
                         {   
-                            RepeatUntilCommand repeatUntil = new RepeatUntilCommand(words[1], []);
+                            RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ReadCondition(words[1]), []);
 
                             InterpretRepeat(repeatUntil, list, index, 4);
 
@@ -107,7 +107,7 @@ namespace CodingBlocksApp
                         break;
                     case "RepeatUntil":
                         {
-                            RepeatUntilCommand repeatUntil = new RepeatUntilCommand(words[1], []);
+                            RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ReadCondition(words[1]), []);
 
                             InterpretRepeat(repeatUntil, list, index, depth + 4);
 
@@ -125,6 +125,20 @@ namespace CodingBlocksApp
                 }
 
                 index++;
+            }
+        }
+
+        private ConditionType ReadCondition (string s)
+        {
+            switch (s)
+            {
+                case "GridEdge": return ConditionType.GridEdge; break;
+                case "WallAhead": return ConditionType.WallAhead; break;
+                default:
+                    {
+                        MessageBox.Show("Condition \"" + s + "\" could not be recognized!", "Command not recognised");
+                        return ConditionType.GridEdge;
+                    } break;
             }
         }
 

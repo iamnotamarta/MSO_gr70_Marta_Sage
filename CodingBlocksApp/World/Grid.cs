@@ -52,6 +52,46 @@ namespace CodingBlocksApp
             }
         }
 
+
+        public bool OutOfBounds(Point pos)
+        {
+            bool CanWalk = false;
+            try
+            {
+                if (ValidateBounds(pos))
+                    return true;
+                return false;
+            }
+            catch (OutOfGridException ex)
+            {
+                return false;
+            }
+            catch (InvalidGridPositionException ex)
+            {
+                return false;
+            }
+        }
+
+        public bool InWall (Point pos)
+        {
+            bool CanWalk = false;
+            try
+            {
+                if (ValidateBounds(pos))
+                    return false;
+                CanWalk = CanWalkThere[pos.X, pos.Y];
+                return !CanWalk;
+            }
+            catch (OutOfGridException ex)
+            {
+                return false;
+            }
+            catch (InvalidGridPositionException ex)
+            {
+                return false;
+            }
+        }
+
         public bool ValidateBounds(Point pos)
         {
             return pos.X < 0 || pos.Y < 0 || pos.X >= CanWalkThere.GetLength(0) || pos.Y >= CanWalkThere.GetLength(1);

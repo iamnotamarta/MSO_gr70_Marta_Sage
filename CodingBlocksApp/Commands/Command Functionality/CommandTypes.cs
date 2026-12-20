@@ -74,27 +74,70 @@ namespace CodingBlocksApp.Commands.Command_Functionality
         }
     }
 
+    public enum ConditionType { GridEdge, WallAhead };
+
     public class RepeatUntilCommand : BaseRepeat
     {
-        private readonly string condition;
+        private readonly ConditionType condition;
 
-        public RepeatUntilCommand(string cond, List<Command> commandList) : base(commandList)
+
+        public RepeatUntilCommand(ConditionType cond, List<Command> commandList) : base(commandList)
         {
             commands = commandList;
             condition = cond;
         }
 
-        private bool ConditionMet()
+        private bool ConditionMet(Character character)
         {
-            // Check (with the character) if the condition has been met
-            return true;
+            Point pointAhead = PointAhead(character);
+
+            switch (condition)
+            {
+                case ConditionType.GridEdge:
+                    {
+                        return character.Grid.OutOfBounds(pointAhead);
+                    }
+                default:
+                    {
+                        return character.Grid.InWall(pointAhead);
+                    }
+            }
+        }
+
+        private Point PointAhead (Character character)
+        {
+            Point currentPos = character.Position;
+            Point dirPoint;
+
+            switch (character.Orientation)
+            {
+                case Facing.east: 
+                    { 
+                        dirPoint = new Point (1, 0); 
+                    } break;
+                case Facing.north:
+                    {
+                        dirPoint = new Point (0, -1);
+                    } break;
+                case Facing.south:
+                    {
+                        dirPoint = new Point (0, 1);
+                    } break;
+                default: // default is west
+                    {
+                        dirPoint = new Point (-1, 0);
+                    } break;
+            }
+
+            Point pointAhead = new Point (currentPos.X + dirPoint.X, currentPos.Y + dirPoint.Y);
+            return pointAhead;
         }
 
         public override string Execute(Character character)
         {
             string commandLabels = string.Empty;
             
-            while (!ConditionMet()) 
+            while (!ConditionMet(character)) 
             {
                 foreach(Command command in commands)
                 {
