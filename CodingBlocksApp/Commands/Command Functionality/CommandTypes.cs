@@ -137,7 +137,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
         {
             string commandLabels = string.Empty;
             
-            while (!ConditionMet(character)) 
+            while (!ConditionMet(character) && character.CanCommand) 
             {
                 foreach(Command command in commands)
                 {
