@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Numerics;
-using System.Drawing;
-
-namespace CodingBlocksApp
+﻿namespace CodingBlocksApp
 {
     public class Character
     {

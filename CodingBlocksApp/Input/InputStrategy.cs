@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace CodingBlocksApp.Input
+﻿namespace CodingBlocksApp.Input
 {
     public abstract class InputStrategy
     {
