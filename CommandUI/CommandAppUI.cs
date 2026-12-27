@@ -59,6 +59,10 @@ namespace CommandUI
                 MessageBox.Show($"YOU REACHED THE FINISH", "You're my little pogchamp");
         }
 
+        /// <summary>
+        /// Creates a grid in the UI from a list of strings
+        /// </summary>
+        /// <param name="stringGrid"></param> A list of strings that represent the grid. Every element in the list represents a row, every element in a string the collumn
         private void CreateGrid(List<string> stringGrid)
         {
             if (stringGrid.Count() == 0)
@@ -120,7 +124,14 @@ namespace CommandUI
             this.Controls.Add(Grid);
         }
 
-        //example call: DrawLine(new Point(0, 0), new Point(0, 1));
+        /// <summary>
+        /// Creates a line, of the Panel type, for the UI between two points.
+        /// Example call: DrawLine(new Point(0, 0), new Point(0, 1), out Panel NewLine); ExistingLines.Add(NewLine);
+        /// TODO: Make the function return type Panel instead of void
+        /// </summary>
+        /// <param name="begin"></param> The start point of the line
+        /// <param name="end"></param> The end point of the  line
+        /// <param name="line"></param> The line with the Panel type
         private void DrawLine(Point begin, Point end, out Panel line)
         {
             int BoxWidth = 40;
@@ -152,6 +163,11 @@ namespace CommandUI
             line.BringToFront();
         }
 
+        /// <summary>
+        /// Draws a character on the UI
+        /// </summary>
+        /// <param name="gridPosition"></param> The position where the character should be drawn
+        /// <param name="dir"></param> The direction said character should be facing
         void DrawCharacter(Point gridPosition, Facing dir)
         {
             this.Controls.Remove(Character);
@@ -263,7 +279,12 @@ namespace CommandUI
         }
 
 
-        //https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
+        /// <summary>
+        /// Opens a file explorer diaglogue prompting the user to pick a .txt file.
+        /// Returns the contents of this .txt file as a list of strings, each string in the list is a line from the .txt file
+        /// Implementation partially from: https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.openfiledialog?view=windowsdesktop-10.0
+        /// </summary>
+        /// <param name="content"></param>
         private void PickFile(out List<string> content)
         {
             var fileContent = new List<string>();
@@ -319,12 +340,21 @@ namespace CommandUI
 
 
 
-
+        /// <summary>
+        /// Writes 'output' into the output text box in the UI
+        /// </summary>
+        /// <param name="output"></param> Text to display
         private void ShowOutput(string output)
         {
             outBox.Text = output;
         }
 
+        /// <summary>
+        /// Open a file explorer dialogue prompting the user to select a location where to save the contents of the command box in the UI as .txt
+        /// Implementation partially from: https://learn.microsoft.com/en-us/dotnet/api/system.windows.forms.savefiledialog?view=windowsdesktop-11.0
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void exportButton_Click(object sender, EventArgs e)
         {
             string filePath = string.Empty;

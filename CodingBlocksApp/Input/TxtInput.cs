@@ -1,8 +1,8 @@
 ﻿namespace CodingBlocksApp.Input
 {
-    public class TxtInput : InputStrategy
+    public class TxtInput
     {
-        public override List<string> ReadInput(string path)
+        public List<string> ReadInput(string path)
         {
             List<string> text = new List<string>();
 
