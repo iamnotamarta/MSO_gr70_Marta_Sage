@@ -13,7 +13,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             turnLeft = left;
         }
 
-        public string Execute(Character character)
+        public virtual string Execute(Character character)
         {
             character.Turn(turnLeft);
             return Label();
@@ -40,7 +40,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             steps = amount;
         }
 
-        public string Execute(Character character)
+        public virtual string Execute(Character character)
         {
            character.Move(steps);
            return "Move " + steps;

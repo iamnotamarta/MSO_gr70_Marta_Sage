@@ -50,9 +50,16 @@ namespace CodingBlocksAppTesting
             grid.CheckWalkingSpot(new Point(1, 0)).Returns(true);
             grid.CheckWalkingSpot(new Point(1, 1)).Returns(true);
 
-            RepeatCommand command = new RepeatCommand(2, new List<Command> { new MoveCommand(1), new TurnCommand(false) });
-
             Character character = new Character(new Point(0, 0), Facing.east, grid);
+
+            // Mocks for the commands within the repeat command
+            var move = Substitute.For<MoveCommand>(1);
+            move.Execute(default).ReturnsForAnyArgs("Move 1");
+
+            var turn = Substitute.For<TurnCommand>(false);
+            turn.Execute(default).ReturnsForAnyArgs("Turn right");
+
+            RepeatCommand command = new RepeatCommand(2, new List<Command> { move, turn });
 
             Assert.Equal("Move 1, Turn right, Move 1, Turn right", command.Execute(character));
         }
