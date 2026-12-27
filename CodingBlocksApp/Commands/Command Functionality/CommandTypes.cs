@@ -136,10 +136,26 @@ namespace CodingBlocksApp.Commands.Command_Functionality
         public override string Execute(Character character)
         {
             string commandLabels = string.Empty;
-            
+
+            // we must not allow for commands that let the character walk in a circle, that will never terminate, so we store every point the character visited at the start of each iteration
+            HashSet<(Point, Facing)> visited = new HashSet<(Point, Facing)>();
+
             while (!ConditionMet(character) && character.CanCommand) 
             {
-                foreach(Command command in commands)
+                // throw an exception if the character is at a position it already visited, indicating an infinite loop
+                if (!visited.Add((character.Position, character.Orientation)))
+                {
+                    try
+                    {
+                        throw new InfiniteCommandException("RepeatUntil entered an infinite loop.\nMake sure it is able to terminate");
+                    }
+                    catch (InfiniteCommandException) 
+                    {
+                        return commandLabels.Trim(new char[] { ' ', ',' });
+                    }
+                }
+
+                foreach (Command command in commands)
                 {
                     commandLabels += command.Execute(character) + ", ";
                 }
