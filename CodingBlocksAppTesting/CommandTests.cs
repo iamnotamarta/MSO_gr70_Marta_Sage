@@ -1,12 +1,15 @@
-﻿using System.Drawing;
-
-using CodingBlocksApp;
+﻿using CodingBlocksApp;
 using CodingBlocksApp.Commands.Command_Functionality;
+using NSubstitute;
+using System.Drawing;
+using System.Windows.Forms;
 
 namespace CodingBlocksAppTesting
 {
+
     public class CommandTests
     {
+
         // Test for turning in both directions
         [Theory]
         [InlineData(true, "Turn left")]
@@ -17,7 +20,7 @@ namespace CodingBlocksAppTesting
 
             Character character = new Character(new Point(0,0), Facing.east);
 
-            Assert.Equal(command.Execute(character), result);
+            Assert.Equal(result, command.Execute(character));
         }
 
         
@@ -25,11 +28,16 @@ namespace CodingBlocksAppTesting
         [Fact]
         public void MoveCommandExecute()
         {
-            MoveCommand command = new MoveCommand(3);
+            // Mock for Grid
+            var grid = Substitute.For<Grid>(3,3);
+            grid.CheckWalkingSpot(new Point(1, 0)).Returns(true);
+            grid.CheckWalkingSpot(new Point(2, 0)).Returns(true);
 
-            Character character = new Character(new Point(0, 0), Facing.east);
+            MoveCommand command = new MoveCommand(2);
 
-            Assert.Equal(command.Execute(character), "Move 3");
+            Character character = new Character(new Point(0, 0), Facing.east, grid);
+
+            Assert.Equal("Move 2", command.Execute(character));
         }
 
         // Test to see if repeat command returns a compilation of its contents (meaning it also executes correctly)
@@ -37,11 +45,16 @@ namespace CodingBlocksAppTesting
         [Fact]
         public void RepeatCommandExecute()
         {
-            RepeatCommand command = new RepeatCommand(2, new List<Command> { new MoveCommand(2), new TurnCommand(false) });
+            // Mock for Grid
+            var grid = Substitute.For<Grid>(2, 2);
+            grid.CheckWalkingSpot(new Point(1, 0)).Returns(true);
+            grid.CheckWalkingSpot(new Point(1, 1)).Returns(true);
 
-            Character character = new Character(new Point(0, 0), Facing.east);
+            RepeatCommand command = new RepeatCommand(2, new List<Command> { new MoveCommand(1), new TurnCommand(false) });
 
-            Assert.Equal(command.Execute(character), "Move 2, Turn right, Move 2, Turn right");
+            Character character = new Character(new Point(0, 0), Facing.east, grid);
+
+            Assert.Equal("Move 1, Turn right, Move 1, Turn right", command.Execute(character));
         }
 
     }

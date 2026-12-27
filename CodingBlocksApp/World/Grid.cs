@@ -25,7 +25,7 @@
             CanWalkThere[x, y] = true;
         }
 
-        public bool CheckWalkingSpot(Point pos)
+        public virtual bool CheckWalkingSpot(Point pos)
         {
             bool CanWalk = false;
             try
