@@ -56,7 +56,14 @@ namespace CodingBlocksApp
                         default:
                             {
                                 //instead of crashing the program like so: throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!"); we will just show a message like this:
-                                MessageBox.Show("Command \"" + words[0] + "\" could not be recognized!", "Command not recognised");
+                                //MessageBox.Show("Command \"" + words[0] + "\" could not be recognized!", "Command not recognised");
+                                // sage: However throwing and catching is still better so :D
+                                try
+                                {
+                                    string msg = $"Command {words[0]} could not be recognised!";
+                                    throw new InvalidSyntaxException(msg);
+                                }
+                                catch (InvalidSyntaxException) { }
                             }
                             break;
                     }
@@ -160,7 +167,14 @@ namespace CodingBlocksApp
                         default:
                             {
                                 //instead of crashing the program like so: throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!"); we will just show a message like this:
-                                MessageBox.Show("Command \"" + words[0] + "\" could not be recognized!", "Command not recognised");
+                                //MessageBox.Show("Command \"" + words[0] + "\" could not be recognized!", "Command not recognised");
+                                // sage: However throwing and catching is still better so :D
+                                try
+                                {
+                                    string msg = $"Command {words[0]} could not be recognised!";
+                                    throw new InvalidSyntaxException(msg);
+                                }
+                                catch (InvalidSyntaxException) { }
                             }
                             break;
                     }

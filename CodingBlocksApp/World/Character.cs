@@ -1,12 +1,16 @@
-﻿namespace CodingBlocksApp
+﻿using System.CodeDom.Compiler;
+
+namespace CodingBlocksApp
 {
     public class Character
     {
         public Point Position;
         public Facing Orientation;
         public Grid Grid;
+        // The points in the grid the character has visited in order
         public List<Point> Visited { get; private set; }
-        public bool CanCommand { get; private set; } //CanCommand is if the character is allowed to execute a command
+        // If the character is allowed to execute a command
+        public bool CanCommand { get; private set; }
 
         public Character(Point position, Facing orientation)
         {
@@ -25,6 +29,12 @@
             CanCommand = true;
         }
 
+
+        /// <summary>
+        /// Moves the character in a grid by 'steps'.
+        /// It does this by taking a fake step, validating the step, when valid taking the actual step.
+        /// </summary>
+        /// <param name="steps"></param> The amount of steps to take
         public void Move(int steps)
         {
             if (!CanCommand)
@@ -57,6 +67,10 @@
             }
         }
 
+        /// <summary>
+        /// Turns the character
+        /// </summary>
+        /// <param name="turnLeft"></param> If true, turns left. Turns right when false
         public void Turn(bool turnLeft)
         {
             if (!CanCommand)
