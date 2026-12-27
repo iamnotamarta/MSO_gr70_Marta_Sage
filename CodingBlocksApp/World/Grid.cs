@@ -37,11 +37,11 @@
                     throw new InvalidGridPositionException($"Can't walk there mate! {pos}\nThe red squares can not be walked on ;)"); //bad square
                 return CanWalk;
             }
-            catch (OutOfGridException ex)
+            catch (OutOfGridException)
             {
                 return false;
             }
-            catch (InvalidGridPositionException ex)
+            catch (InvalidGridPositionException)
             {
                 return false;
             }
@@ -57,11 +57,11 @@
                     return true;
                 return false;
             }
-            catch (OutOfGridException ex)
+            catch (OutOfGridException)
             {
                 return false;
             }
-            catch (InvalidGridPositionException ex)
+            catch (InvalidGridPositionException)
             {
                 return false;
             }
@@ -77,11 +77,11 @@
                 CanWalk = CanWalkThere[pos.X, pos.Y];
                 return !CanWalk;
             }
-            catch (OutOfGridException ex)
+            catch (OutOfGridException)
             {
                 return false;
             }
-            catch (InvalidGridPositionException ex)
+            catch (InvalidGridPositionException)
             {
                 return false;
             }
