@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Drawing;
+﻿using System.Drawing;
 
 using CodingBlocksApp;
-using CodingBlocksApp.Commands;
 using CodingBlocksApp.Commands.Command_Functionality;
 
 namespace CodingBlocksAppTesting

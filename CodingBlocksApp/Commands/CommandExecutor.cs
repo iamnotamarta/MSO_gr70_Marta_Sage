@@ -1,12 +1,4 @@
-﻿using CodingBlocksApp;
-using CodingBlocksApp.Commands;
-using CodingBlocksApp.Commands.Command_Functionality;
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
-
-namespace CodingBlocksApp
+﻿namespace CodingBlocksApp
 {
 
     public class CommandExecutor : ICommandHandlerStrategy

@@ -1,8 +1,5 @@
 ﻿using CodingBlocksApp;
 using CodingBlocksApp.Commands.Command_Functionality;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CodingBlocksAppTesting
 {

@@ -21,7 +21,7 @@ namespace CommandUI
         {
             if (commandsBox.Text == "")
             {
-                MessageBox.Show("No commands", "Error", MessageBoxButtons.OK);
+                MessageBox.Show("Command box is empty", "No commands", MessageBoxButtons.OK);
                 return false;
             }
             return true;
@@ -32,18 +32,27 @@ namespace CommandUI
             if (!CheckCommandBox())
                 return;
 
+            foreach (Panel line in ExistingLines)
+            {
+                Grid.Controls.Remove(line);
+            }
+            ExistingLines = new HashSet<Panel>();
             character = new Character(new Point(0, 0), Facing.east, character.Grid);
             commandHandler.SetStrategy(new CommandExecutor());
             List<string> commandStrings = txtInput.stringToList(commandsBox.Text);
             string output = commandHandler.StartCommands(commandStrings, character);
             ShowOutput(output);
             DrawCharacter(character.Position, character.Orientation);
+
             int pair = 0;
             while(pair < character.Visited.Count / 2)
             {
                 Point a = character.Visited[2 * pair];
                 Point b = character.Visited[(2 * pair) + 1];
-                DrawLine(a, b);
+
+                DrawLine(a, b, out Panel NewLine);
+                ExistingLines.Add(NewLine);
+
                 pair++;
             }
             if (character.Position == character.Grid.Finish)
@@ -52,6 +61,9 @@ namespace CommandUI
 
         private void CreateGrid(List<string> stringGrid)
         {
+            if (stringGrid.Count() == 0)
+                return;
+
             this.Controls.Remove(Grid); //removes previous grid
             Grid = new Panel();
 
@@ -65,9 +77,19 @@ namespace CommandUI
             for (int i = 0; i < rows; i++)
             {
                 int j = 0;
-                foreach (char c in stringGrid[i])
+                //foreach (char c in stringGrid[i])
+                while(j < columns)
                 {
                     Panel Box = new Panel();
+                    char c = ' ';
+                    try
+                    { 
+                         c = stringGrid[i][j]; 
+                    }
+                    catch (IndexOutOfRangeException)
+                    {
+                        Box.BackColor = Color.Red; 
+                    }
                     if (Char.ToUpper(c) == 'O')
                     {
                         if ((i + j) % 2 == 0)
@@ -99,7 +121,7 @@ namespace CommandUI
         }
 
         //example call: DrawLine(new Point(0, 0), new Point(0, 1));
-        private void DrawLine(Point begin, Point end)
+        private void DrawLine(Point begin, Point end, out Panel line)
         {
             int BoxWidth = 40;
             int LineWidth = 4;
@@ -112,7 +134,7 @@ namespace CommandUI
             int endX = end.X * BoxWidth + BoxWidth / 2;
             int endY = end.Y * BoxWidth + BoxWidth / 2;
 
-            Panel line = new Panel();
+            /*Panel*/ line = new Panel();
             line.BackColor = Color.Black;
 
             if (beginX == endX) //vertical
