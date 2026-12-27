@@ -43,14 +43,9 @@ namespace CodingBlocksAppTesting
         // Test to see if repeat command returns a compilation of its contents (meaning it also executes correctly)
         // We only need to check with >1 commands to check that the list is fully executed, and with >1 iterations to check that it reveals
         [Fact]
-        public void RepeatCommandExecute()
+        public void MultipleRepeats()
         {
-            // Mock for Grid
-            var grid = Substitute.For<Grid>(2, 2);
-            grid.CheckWalkingSpot(new Point(1, 0)).Returns(true);
-            grid.CheckWalkingSpot(new Point(1, 1)).Returns(true);
-
-            Character character = new Character(new Point(0, 0), Facing.east, grid);
+            Character character = new Character(new Point(0, 0), Facing.east);
 
             // Mocks for the commands within the repeat command
             var move = Substitute.For<MoveCommand>(1);
@@ -64,5 +59,41 @@ namespace CodingBlocksAppTesting
             Assert.Equal("Move 1, Turn right, Move 1, Turn right", command.Execute(character));
         }
 
+        // Check that the repeat command also works if we only want to repeat once
+        [Fact]
+        public void SingleRepeat()
+        {
+            Character character = new Character(new Point(0, 0), Facing.east);
+
+            // Mocks for the commands within the repeat command
+            var move = Substitute.For<MoveCommand>(1);
+            move.Execute(default).ReturnsForAnyArgs("Move 1");
+
+            var turn = Substitute.For<TurnCommand>(false);
+            turn.Execute(default).ReturnsForAnyArgs("Turn right");
+
+            RepeatCommand command = new RepeatCommand(1, new List<Command> { move, turn });
+
+            Assert.Equal("Move 1, Turn right", command.Execute(character));
+        }
+
+        [Theory]
+        [InlineData(0)] // repeat a command zero times
+        [InlineData(-1)] // repeating a negative amount of times should also result in nothing happening
+        public void NoRepeats(int amount)
+        {
+            Character character = new Character(new Point(0, 0), Facing.east);
+
+            // Mocks for the commands within the repeat command
+            var move = Substitute.For<MoveCommand>(1);
+            move.Execute(default).ReturnsForAnyArgs("Move 1");
+
+            var turn = Substitute.For<TurnCommand>(false);
+            turn.Execute(default).ReturnsForAnyArgs("Turn right");
+
+            RepeatCommand command = new RepeatCommand(amount, new List<Command> { move, turn });
+
+            Assert.Equal("", command.Execute(character));
+        }
     }
 }
