@@ -44,7 +44,7 @@ namespace CodingBlocksApp
                             break;
                         case "RepeatUntil":
                             {
-                                RepeatUntilCommand repeatUntil = new RepeatUntilCommand(words[1], []);
+                                RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ReadCondition(words[1]), []);
 
                                 InterpretRepeat(repeatUntil, list, index, 4);
 
@@ -148,7 +148,7 @@ namespace CodingBlocksApp
                             break;
                         case "RepeatUntil":
                             {
-                                RepeatUntilCommand repeatUntil = new RepeatUntilCommand(words[1], []);
+                                RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ReadCondition(words[1]), []);
 
                                 InterpretRepeat(repeatUntil, list, index, depth + 4);
 
