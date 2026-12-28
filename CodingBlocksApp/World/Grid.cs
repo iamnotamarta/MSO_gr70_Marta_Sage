@@ -75,7 +75,7 @@
         /// </summary>
         /// <param name="pos"></param>
         /// <returns></returns>
-        public bool InWall (Point pos)
+        public virtual bool InWall (Point pos)
         {
             if (ValidateBounds(pos))
                 return false;

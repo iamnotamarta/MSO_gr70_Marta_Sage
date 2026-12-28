@@ -92,7 +92,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
         /// </summary>
         /// <param name="character"></param>
         /// <returns></returns>
-        private bool ConditionMet(Character character)
+        public bool ConditionMet(Character character)
         {
             Point pointAhead = PointAhead(character);
 
@@ -109,7 +109,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             }
         }
 
-        private Point PointAhead (Character character)
+        public Point PointAhead (Character character)
         {
             Point currentPos = character.Position;
             Point dirPoint;

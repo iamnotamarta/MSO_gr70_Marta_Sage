@@ -71,7 +71,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
 
             foreach (Command command in commands)
             {
-                if (command is RepeatCommand repeat)
+                if (command is BaseRepeat repeat)
                 {
                     amount += 1 + repeat.RepeatsInList();
                 }
