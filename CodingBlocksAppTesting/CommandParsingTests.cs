@@ -5,7 +5,7 @@ using NSubstitute;
 
 namespace CodingBlocksAppTesting
 {
-    public class CommandHParsingTests
+    public class CommandParsingTests
     {
         [Fact]
         public void ParsingBasicCommands()
@@ -87,7 +87,7 @@ namespace CodingBlocksAppTesting
 
             Action action = () => parser.ReadCommandType(inputArray, commandList, 0, 0);
 
-            UIcloser.CloseUI(100);
+            UIcloser.CloseUI(200);
 
             Assert.Throws<InvalidSyntaxException>(action);
         }
