@@ -50,7 +50,7 @@
         /// </summary>
         /// <param name="pos"></param>
         /// <returns></returns>
-        public bool CheckWalkingSpot(Point pos)
+        public virtual bool CheckWalkingSpot(Point pos)
         {
             bool CanWalk = false;
             try
