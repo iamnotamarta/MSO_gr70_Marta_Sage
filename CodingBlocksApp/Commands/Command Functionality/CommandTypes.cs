@@ -95,7 +95,7 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             {
                 case ConditionType.GridEdge:
                     {
-                        return character.Grid.OutOfBounds(pointAhead);
+                        return character.Grid.ValidateBounds(pointAhead);
                     }
                 default:
                     {
