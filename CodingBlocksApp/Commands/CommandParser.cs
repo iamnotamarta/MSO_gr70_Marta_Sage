@@ -106,9 +106,9 @@ namespace CodingBlocksApp
                     try
                     {
                         string msg = $"The number: {words[1]} is too big to parse, the maximum is {Int32.MaxValue}";
-                        throw new InvalidSyntaxException(msg);
+                        throw new CommandTooBigException(msg);
                     }
-                    catch (InvalidSyntaxException) { }
+                    catch (CommandTooBigException) { }
                 }
                 index++;
             }
@@ -216,10 +216,10 @@ namespace CodingBlocksApp
                 {
                     try
                     {
-                        string msg = $"The number: {words[1]} is too big to parse, the maximum number is {Int32.MaxValue}";
-                        throw new InvalidSyntaxException(msg);
+                        string msg = $"The number: {words[1]} is too big to parse, the maximum is {Int32.MaxValue}";
+                        throw new CommandTooBigException(msg);
                     }
-                    catch (InvalidSyntaxException) { }
+                    catch (CommandTooBigException) { }
                 }
                 index++;
             }
