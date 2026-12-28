@@ -45,14 +45,14 @@ public static class UIcloser
     }
 
     /// <summary>
-    /// waits 75ms and then closes all messagebox windows
+    /// waits 'ms' and then closes all messagebox windows
     /// </summary>
-    public static void CloseUI()
+    public static void CloseUI(int ms)
     {
         // see code snippet above highlighted text on webpage: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.delay?view=net-11.0#:~:text=Elapsed%20milliseconds%3A%202501-,After%20the%20specified%20time%20delay%2C%20the%20task%20is%20completed,-in%20the%20RanToCompletion
         Task.Run(async () =>
         {
-            await Task.Delay(100);
+            await Task.Delay(ms);
             FindAndCloseAllMessageBoxes();
         });
     }
