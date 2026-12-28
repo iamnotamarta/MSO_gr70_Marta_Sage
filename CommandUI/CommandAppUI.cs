@@ -17,6 +17,7 @@ namespace CommandUI
             InitializeComponent();
         }
 
+        // if there are any commands to execute or not
         private bool CheckCommandBox()
         {
             if (commandsBox.Text == "")
@@ -27,6 +28,15 @@ namespace CommandUI
             return true;
         }
 
+        /// <summary>
+        /// On run we do a couple things,
+        /// Execute the commands, if there are any
+        /// Show the textual output on the ui
+        /// Update the character on the ui
+        /// Draw lines representing the path the character walked
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void run_Click(object sender, EventArgs e)
         {
             if (!CheckCommandBox())

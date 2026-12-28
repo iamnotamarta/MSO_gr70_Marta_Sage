@@ -87,6 +87,11 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             condition = cond;
         }
 
+        /// <summary>
+        /// If the character meets the stop condition or not
+        /// </summary>
+        /// <param name="character"></param>
+        /// <returns></returns>
         private bool ConditionMet(Character character)
         {
             Point pointAhead = PointAhead(character);
