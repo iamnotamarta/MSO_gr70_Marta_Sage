@@ -138,7 +138,7 @@ namespace CodingBlocksApp
 
         }
 
-        public void ParsingException(Exception e)
+        private void ParsingException(Exception e)
         {
             if (e is IndexOutOfRangeException)
             {
