@@ -154,9 +154,9 @@ namespace CodingBlocksApp
                 try
                 {
                     string msg = $"make sure numbers don't exceed the integer maximum, the maximum is {Int32.MaxValue}";
-                    throw new InvalidSyntaxException(msg);
+                    throw new CommandTooBigException(msg);
                 }
-                catch (InvalidSyntaxException) { }
+                catch (CommandTooBigException) { }
             }
         }
     }
