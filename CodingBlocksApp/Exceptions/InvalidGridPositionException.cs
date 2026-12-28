@@ -2,6 +2,9 @@
 
 namespace CodingBlocksApp
 {
+    /// <summary>
+    /// Used when trying to move the character on a bad square
+    /// </summary>
     public class InvalidGridPositionException : Exception
     {
         public InvalidGridPositionException()

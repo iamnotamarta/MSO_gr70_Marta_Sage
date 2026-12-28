@@ -1,5 +1,8 @@
 ﻿namespace CodingBlocksApp
 {
+    /// <summary>
+    /// Used when a command exceeds a set limit, often 32bit integer
+    /// </summary>
     public class CommandTooBigException : Exception
     {
         public CommandTooBigException()

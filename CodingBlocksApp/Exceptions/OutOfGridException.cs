@@ -2,6 +2,9 @@
 
 namespace CodingBlocksApp
 {
+    /// <summary>
+    /// Used when trying to move the character out of the grrd bounds
+    /// </summary>
     public class OutOfGridException : Exception
     {
         public OutOfGridException()

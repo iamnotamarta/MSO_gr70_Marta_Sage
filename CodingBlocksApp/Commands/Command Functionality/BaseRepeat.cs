@@ -13,16 +13,28 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             commands = commandList;
         }
 
+        /// <summary>
+        /// Adds 'command' to the commands list
+        /// </summary>
+        /// <param name="command"></param>
         public void Add(Command command)
         {
             commands.Add(command);
         }
 
+        /// <summary>
+        /// Removes 'command' from the commands list
+        /// </summary>
+        /// <param name="command"></param>
         public void Remove(Command command)
         {
             commands.Remove(command);
         }
 
+        /// <summary>
+        /// Returns the amount of commands in the commands list including the nested ones
+        /// </summary>
+        /// <returns></returns>
         public int Length()
         {
             int num = 0;
@@ -42,6 +54,10 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return num;
         }
 
+        /// <summary>
+        /// Calculates the amount of nesting
+        /// </summary>
+        /// <returns></returns>
         public int Nesting()
         {
             int num = 0;
@@ -65,6 +81,10 @@ namespace CodingBlocksApp.Commands.Command_Functionality
             return max;
         }
 
+        /// <summary>
+        /// Calculates the amount of repeats
+        /// </summary>
+        /// <returns></returns>
         public int RepeatsInList()
         {
             int amount = 0;

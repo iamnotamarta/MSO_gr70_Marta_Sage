@@ -1,4 +1,6 @@
-﻿using System;
+﻿// File used for the different types of commands instancing 'Command', alot is self explanatory
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 

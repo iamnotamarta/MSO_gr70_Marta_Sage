@@ -1,5 +1,8 @@
 ﻿namespace CodingBlocksApp
 {
+    /// <summary>
+    /// Used when a command does not terminate
+    /// </summary>
     public class InfiniteCommandException : Exception
     {
         public InfiniteCommandException()

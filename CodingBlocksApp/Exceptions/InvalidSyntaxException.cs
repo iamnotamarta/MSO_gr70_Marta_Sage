@@ -2,6 +2,9 @@
 {
     public class InvalidSyntaxException : Exception
     {
+        /// <summary>
+        /// Used when the app does not understand syntax
+        /// </summary>
         public InvalidSyntaxException()
         {
 
