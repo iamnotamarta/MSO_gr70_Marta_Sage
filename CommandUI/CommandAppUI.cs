@@ -78,6 +78,7 @@ namespace CommandUI
             if (stringGrid.Count() == 0)
                 return;
 
+            Panel PrevGrid = Grid;
             this.Controls.Remove(Grid); //removes previous grid
             Grid = new Panel();
 
@@ -118,9 +119,22 @@ namespace CommandUI
                         character.Grid.SetSafeWalkingSpot(j, i);
                         character.Grid.SetFinish(new Point(j, i));
                     }
-                    else
+                    else if (Char.ToUpper(c) == '+')
                     {
                         Box.BackColor = Color.Red;
+                    }
+                    else
+                    {
+                        try
+                        {
+                            throw new InvalidSyntaxException($"Character {c} is not a valid character. Please ensure your file only contains:\n'+' for bad\n'X' for finish\n'O' for safe");
+                        }
+                        catch(InvalidSyntaxException) 
+                        {
+                            Grid = PrevGrid;
+                            this.Controls.Add(Grid);
+                            return;
+                        }
                     }
                     Box.Size = new Size(BoxWidth, BoxWidth);
                     Box.Location = new Point(j * BoxWidth, i * BoxWidth);
