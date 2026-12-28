@@ -67,7 +67,7 @@ namespace CodingBlocksApp
         }
        
 
-        private ConditionType ReadCondition (string s)
+        public ConditionType ReadCondition (string s)
         {
             switch (s)
             {
@@ -81,7 +81,7 @@ namespace CodingBlocksApp
             }
         }
 
-        private Command ReadCommandType (string[] input, List<string> code, int index, int depth)
+        public Command ReadCommandType (string[] input, List<string> code, int index, int depth)
         {
             switch (input[0])
             {
@@ -137,7 +137,7 @@ namespace CodingBlocksApp
 
         }
 
-        private void ParsingException(Exception e)
+        public void ParsingException(Exception e)
         {
             if (e is IndexOutOfRangeException)
             {

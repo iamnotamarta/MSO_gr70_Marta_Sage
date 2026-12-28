@@ -35,7 +35,7 @@ namespace CodingBlocksApp
         /// It does this by taking a fake step, validating the step, when valid taking the actual step.
         /// </summary>
         /// <param name="steps"></param> The amount of steps to take
-        public void Move(int steps)
+        public virtual void Move(int steps)
         {
             if (!CanCommand)
                 return;
@@ -71,7 +71,7 @@ namespace CodingBlocksApp
         /// Turns the character
         /// </summary>
         /// <param name="turnLeft"></param> If true, turns left. Turns right when false
-        public void Turn(bool turnLeft)
+        public virtual void Turn(bool turnLeft)
         {
             if (!CanCommand)
                 return;
