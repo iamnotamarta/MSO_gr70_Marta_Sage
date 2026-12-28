@@ -14,14 +14,36 @@ namespace CodingBlocksApp
             {
                 string[] words = list[index].Split(' ');
 
-                Command command = ReadCommandType(words, list, index, 0);
-
-                if (command is BaseRepeat repeat)
+                try
                 {
-                    index += repeat.Length();
-                }
+                    Command command = ReadCommandType(words, list, index, 0);
 
-                commands.Add(command);
+                    if (command is BaseRepeat repeat)
+                    {
+                        index += repeat.Length();
+                    }
+
+                    commands.Add(command);
+                }
+                catch (InvalidSyntaxException) { }
+                catch (OverflowException) 
+                {
+                    try
+                    {
+                        string msg = $"The number: {words[1]} is too big to parse, the maximum is {Int32.MaxValue}";
+                        throw new InvalidSyntaxException(msg);
+                    }
+                    catch (InvalidSyntaxException) { }
+                }
+                catch (IndexOutOfRangeException) 
+                {
+                    try
+                    {
+                        string msg = $"Please add arguments to commands";
+                        throw new InvalidSyntaxException(msg);
+                    }
+                    catch (InvalidSyntaxException) { }
+                }
 
                 index++;
             }
@@ -37,14 +59,36 @@ namespace CodingBlocksApp
             {
                 string[] words = list[index].Trim(' ').Split(' ');
 
-                Command cmd = ReadCommandType(words, list, index, depth);
-
-                if (command is BaseRepeat repeat)
+                try
                 {
-                    index += repeat.Length();
-                }
+                    Command cmd = ReadCommandType(words, list, index, depth);
 
-                command.Add(cmd);
+                    if (command is BaseRepeat repeat)
+                    {
+                        index += repeat.Length();
+                    }
+
+                    command.Add(cmd);
+                }
+                catch (InvalidSyntaxException) { }
+                catch (OverflowException)
+                {
+                    try
+                    {
+                        string msg = $"The number: {words[1]} is too big to parse, the maximum is {Int32.MaxValue}";
+                        throw new InvalidSyntaxException(msg);
+                    }
+                    catch (InvalidSyntaxException) { }
+                }
+                catch (IndexOutOfRangeException)
+                {
+                    try
+                    {
+                        string msg = $"Please add arguments to commands";
+                        throw new InvalidSyntaxException(msg);
+                    }
+                    catch (InvalidSyntaxException) { }
+                }
 
                 index++;
             }
