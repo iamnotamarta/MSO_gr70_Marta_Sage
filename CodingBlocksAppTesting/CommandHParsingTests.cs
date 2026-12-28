@@ -5,7 +5,7 @@ using NSubstitute;
 
 namespace CodingBlocksAppTesting
 {
-    public class CommandHandlingTests
+    public class CommandHParsingTests
     {
         [Fact]
         public void ParsingBasicCommands()
