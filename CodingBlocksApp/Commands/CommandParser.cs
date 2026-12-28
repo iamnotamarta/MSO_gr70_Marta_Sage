@@ -12,13 +12,15 @@ namespace CodingBlocksApp
 
             try
             {
+                // Go trough all written commands
                 while (index < list.Count)
                 {
                     string[] words = list[index].Split(' ');
 
-
+                    // Convert the strings to a Command
                     Command command = ReadCommandType(words, list, index, 0);
 
+                    // Make sure the index is still correct after parsing the commands in a command with nesting
                     if (command is BaseRepeat repeat)
                     {
                         index += repeat.Length();
@@ -75,8 +77,7 @@ namespace CodingBlocksApp
                 case "WallAhead": return ConditionType.WallAhead; break;
                 default:
                     {
-                        MessageBox.Show("Condition \"" + s + "\" could not be recognized!", "Command not recognised");
-                        return ConditionType.GridEdge;
+                        throw new InvalidSyntaxException("Condition \"" + s + "\" could not be recognized!");
                     } break;
             }
         }

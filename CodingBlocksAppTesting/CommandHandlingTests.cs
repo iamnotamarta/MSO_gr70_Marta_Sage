@@ -78,11 +78,8 @@ namespace CodingBlocksAppTesting
         [InlineData("baba")] // not a valid command
         [InlineData("Move baba")] // valid command with an invalid argument
         [InlineData("Turn baba")]
-        public void ParsingException(string input)
+        public void ParsingExceptionTest(string input)
         {
-            var mockException = Substitute.For<InvalidSyntaxException>();
-            mockException.When(x => x.ShowPopup(Arg.Any<string>())).DoNotCallBase();
-
             CommandParser parser = new CommandParser();
 
             List<string> commandList = new List<string> { input };
@@ -91,6 +88,77 @@ namespace CodingBlocksAppTesting
             Action action = () => parser.ReadCommandType(inputArray, commandList, 0, 0);
 
             Assert.Throws<InvalidSyntaxException>(action);
+        }
+
+        [Theory]
+        [InlineData("GridEdge", ConditionType.GridEdge)]
+        [InlineData("WallAhead", ConditionType.WallAhead)]
+        public void ReadConditionTest(string condition, ConditionType expected)
+        {
+            CommandParser parser = new CommandParser();
+
+            Assert.Equal(expected, parser.ReadCondition(condition));
+        }
+
+        [Fact]
+        public void InvalidConditionSyntax()
+        {
+            CommandParser parser = new CommandParser();
+
+            string invalidCondition = "baba";
+            Action action = () => parser.ReadCondition(invalidCondition);
+
+            Assert.Throws<InvalidSyntaxException>(action);
+        }
+
+        [Fact]
+        public void ParseRepeat()
+        {
+            CommandParser parser = new CommandParser();
+
+            List<string> commandList = new List<string> { "Repeat 2 times", "    Move 1" };
+
+            RepeatCommand repeatCommand = new RepeatCommand(2, new List<Command> { });
+            RepeatCommand expectedResult = new RepeatCommand(2, new List<Command> { new MoveCommand(2) });
+
+            parser.InterpretRepeat(repeatCommand, commandList, 0, 4);
+
+            Assert.Equivalent(expectedResult, repeatCommand);
+        }
+
+        [Fact]
+        public void ParseNestedrepeat()
+        {
+            CommandParser parser = new CommandParser();
+
+            List<string> commandList = new List<string> { "Repeat 2 times", "    Repeat 3 times", "        Move 1" };
+
+            RepeatCommand repeatCommand = new RepeatCommand(2, new List<Command> { });
+            RepeatCommand expectedResult = new RepeatCommand(2, 
+                new List<Command> { new RepeatCommand(3, 
+                    new List<Command> { new MoveCommand(1) })});
+
+            parser.InterpretRepeat(repeatCommand, commandList, 0, 4);
+
+            Assert.Equivalent(expectedResult, repeatCommand);
+        }
+
+
+        // RepeatUntil should be parsed in the same way as a repeat command
+        // This tests checks that assumption
+        [Fact]
+        public void ParseRepeatUntil()
+        {
+            CommandParser parser = new CommandParser();
+
+            List<string> commandList = new List<string> { "RepeatUntil GridEdge", "    Move 1" };
+
+            RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ConditionType.GridEdge, new List<Command> { });
+            RepeatUntilCommand expectedResult = new RepeatUntilCommand(ConditionType.GridEdge, new List<Command> { new MoveCommand(1) });
+
+            parser.InterpretRepeat(repeatUntil, commandList, 0, 4);
+
+            Assert.Equivalent(expectedResult, repeatUntil);
         }
     }
 }
