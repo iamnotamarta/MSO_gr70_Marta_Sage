@@ -52,7 +52,7 @@ namespace CodingBlocksApp
 
                     Command cmd = ReadCommandType(words, list, index, depth);
 
-                    if (command is BaseRepeat repeat)
+                    if (cmd is BaseRepeat repeat)
                     {
                         index += repeat.Length();
                     }

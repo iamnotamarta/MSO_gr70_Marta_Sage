@@ -1,141 +1,134 @@
 ﻿namespace CodingBlocksApp
 {
-    public class ProgramTemplates
+    public interface IProgramTemplates
     {
-        private readonly Random random = new Random();
+        public List<string> template1();
+        public List<string> template2();
+        public List<string> template3();
 
-
-        private readonly List<string> beginnerTemplate1 = new List<string> { "Move 9",
-                                                                             "Turn right",
-                                                                             "Move 9",
-                                                                             "Turn right",
-                                                                             "Move 9",
-                                                                             "Turn right",
-                                                                             "Move 9",
-                                                                             "Turn right" };
-
-        private readonly List<string> beginnerTemplate2 = new List<string> { "Turn right",
-                                                                             "Move 3",
-                                                                             "Turn left",
-                                                                             "Move 4",
-                                                                             "Turn left" };
-
-        private readonly List<string> beginnerTemplate3 = new List<string> { "Turn right",
-                                                                             "Move 6",
-                                                                             "Turn left",
-                                                                             "Move 2",
-                                                                             "Turn right",
-                                                                             "Move 2" };
-
-
-        private readonly List<string> advancedTemplate1 = new List<string> { "Repeat 4 times",
-                                                                             "    Move 9",
-                                                                             "    Turn right" };
-
-        private readonly List<string> advancedTemplate2 = new List<string> { "RepeatUntil WallAhead",
-                                                                             "    Move 2",
-                                                                             "    Turn right" };
-
-        private readonly List<string> advancedTemplate3 = new List<string> { "Move 2",
-                                                                             "Repeat 2 times",
-                                                                             "    Turn right",
-                                                                             "    Move 2",
-                                                                             "Move 1" };
-
-
-
-        private readonly List<string> expertTemplate1 = new List<string> { "Move 5",
-                                                                           "Turn left",
-                                                                           "Turn left",
-                                                                           "Move 3",
-                                                                           "Turn right",
-                                                                           "Repeat 3 times",
-                                                                           "    Move 1",
-                                                                           "    Turn right",
-                                                                           "    Repeat 5 times",
-                                                                           "        Move 2",
-                                                                           "Turn left" };
-
-        private readonly List<string> expertTemplate2 = new List<string> { "Repeat 3 times",
-                                                                           "    RepeatUntil WallAhead",
-                                                                           "        Move 1",
-                                                                           "    Turn right",
-                                                                           "Repeat 2 times",
-                                                                           "    RepeatUntil GridEdge",
-                                                                           "        Move 1",
-                                                                           "    Turn right" };
-
-        private readonly List<string> expertTemplate3 = new List<string> { "Repeat 2 times",
-                                                                           "    Turn right",
-                                                                           "    Repeat 3 Times",
-                                                                           "        Move 1",
-                                                                           "Turn left",
-                                                                           "Move 2" };
-
-
-
-
-        public List<string> GetBeginnerTemplate()
+        public List<string> GetRandomTemplate()
         {
+            Random random = new Random();
+
             int selection = random.Next(3);
 
             switch (selection)
             {
                 case 0:
                     {
-                        return beginnerTemplate1;
+                        return template1();
                     }
                 case 1:
                     {
-                        return beginnerTemplate2;
+                        return template2();
                     }
                 default:
                     {
-                        return beginnerTemplate3;
+                        return template3();
                     }
             }
         }
+    }
 
-        public List<string> GetAdvancedTemplate()
+    public class BeginnerTemplates : IProgramTemplates
+    {
+        public List<string> template1()
         {
-            int selection = random.Next(3);
+            return new List<string> { "Move 9",
+                                      "Turn right",
+                                      "Move 9",
+                                      "Turn right",
+                                      "Move 9",
+                                      "Turn right",
+                                      "Move 9",
+                                      "Turn right" };
 
-            switch (selection)
-            {
-                case 0:
-                    {
-                        return advancedTemplate1;
-                    }
-                case 1:
-                    {
-                        return advancedTemplate2;
-                    }
-                default:
-                    {
-                        return advancedTemplate3;
-                    }
-            }
         }
 
-        public List<string> GetExpertTemplate()
+        public List<string> template2()
         {
-            int selection = random.Next(3);
+            return new List<string> { "Turn right",
+                                      "Move 3",
+                                      "Turn left",
+                                      "Move 4",
+                                      "Turn left" };
+        }
 
-            switch (selection)
-            {
-                case 0:
-                    {
-                        return expertTemplate1;
-                    }
-                case 1:
-                    {
-                        return expertTemplate2;
-                    }
-                default:
-                    {
-                        return expertTemplate3;
-                    }
-            }
+        public List<string> template3()
+        {
+            return new List<string> { "Turn right",
+                                      "Move 6",
+                                      "Turn left",
+                                      "Move 2",
+                                      "Turn right",
+                                      "Move 2" };
+        }
+    }
+
+    public class AdvancedTemplates : IProgramTemplates
+    {
+        public List<string> template1()
+        {
+            return new List<string> { "Repeat 4 times",
+                                      "    Move 9",
+                                      "    Turn right" };
+        }
+
+        public List<string> template2()
+        {
+            return new List<string> { "RepeatUntil WallAhead",
+                                      "    Move 2",
+                                      "    Turn right" };
+        }
+
+        public List<string> template3()
+        {
+            return new List<string> { "Move 8",
+                                      "Repeat 2 times",
+                                      "    Turn right",
+                                      "    Move 2",
+                                      "Move 1" };
+        }
+    }
+
+    public class ExpertTemplates : IProgramTemplates
+    {
+        public List<string> template1()
+        {
+            return new List<string> { "Move 7",
+                                      "Turn left",
+                                      "Turn left",
+                                      "Move 3",
+                                      "Turn left",
+                                      "Repeat 3 times",
+                                      "    Move 1",
+                                      "    Turn right",
+                                      "    Repeat 5 times",
+                                      "        Move 2",
+                                      "Turn left" };
+        }
+
+        public List<string> template2()
+        {
+            return new List<string> { "Move 6",
+                                      "Repeat 3 times",
+                                      "    RepeatUntil WallAhead",
+                                      "        Move 1",
+                                      "    Turn right",
+                                      "Repeat 2 times",
+                                      "    RepeatUntil GridEdge",
+                                      "        Move 1",
+                                      "    Turn right" };
+        }
+
+        public List<string> template3()
+        {
+            return new List<string> { "Move 6",
+                                      "Repeat 2 times",
+                                      "    Turn right",
+                                      "    Repeat 3 Times",
+                                      "        Move 1",
+                                      "Turn right" };
         }
     }
 }

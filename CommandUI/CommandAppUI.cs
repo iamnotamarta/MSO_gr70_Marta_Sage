@@ -10,7 +10,7 @@ namespace CommandUI
         TxtInput txtInput = new TxtInput();
         CommandHandler commandHandler = new CommandHandler();
         Character character = new Character(new Point(0, 0), Facing.east);
-        ProgramTemplates templates = new ProgramTemplates();
+        IProgramTemplates templates;
         
         public CommandAppUI()
         {
@@ -239,7 +239,7 @@ namespace CommandUI
         {   //not that good according to open/closed
             List<string> commandStringList = [];
 
-
+            bool loadTemplate = false;
 
             switch (programSelectorComboBox.SelectedIndex)
             {
@@ -247,17 +247,20 @@ namespace CommandUI
                     // code block
                     commandsBox.Text = "";
                     commandsBox.ReadOnly = false;
-                    commandStringList = templates.GetBeginnerTemplate();
+                    templates = new BeginnerTemplates();
+                    loadTemplate = true;
                     break;
                 case 1:
                     commandsBox.Text = "";
                     commandsBox.ReadOnly = false;
-                    commandStringList = templates.GetAdvancedTemplate();
+                    templates = new AdvancedTemplates();
+                    loadTemplate = true;
                     break;
                 case 2:
                     commandsBox.Text = "";
                     commandsBox.ReadOnly = false;
-                    commandStringList = templates.GetExpertTemplate();
+                    templates = new ExpertTemplates();
+                    loadTemplate = true;
                     break;
                 case 3:
                     // code block
@@ -269,6 +272,11 @@ namespace CommandUI
                     commandsBox.ReadOnly = false;
                     // code block
                     break;
+            }
+
+            if (loadTemplate)
+            {
+                commandStringList = templates.GetRandomTemplate();
             }
 
             foreach (string commandString in commandStringList)
