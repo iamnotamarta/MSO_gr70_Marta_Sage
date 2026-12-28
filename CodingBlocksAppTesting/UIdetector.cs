@@ -8,7 +8,7 @@ using System.Text;
 /// that for a messagebox its #32770, (the stackoverflow tries to do similar stuff so I borrowed the idea of clossing a messagebox after an amount of time has passed)
 /// When it found the window it tells it to close it.
 /// </summary>
-public static class UIcloser
+public static class UIdetector
 {
     private const uint WM_CLOSE = 0x0010; // reference to where I got this on line 43
     

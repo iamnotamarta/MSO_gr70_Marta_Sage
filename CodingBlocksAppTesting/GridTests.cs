@@ -59,7 +59,7 @@ namespace CodingBlocksAppTesting
 
             grid.SetSafeWalkingSpot(1, 1);
 
-            UIcloser.CloseUI(100); // close the ui grid.CheckWalkingSpot spawns
+            UIdetector.CloseUI(100); // close the ui grid.CheckWalkingSpot spawns
 
             Assert.Equal(expected, grid.CheckWalkingSpot(new Point(x, y)));
         }

@@ -87,7 +87,7 @@ namespace CodingBlocksAppTesting
 
             Action action = () => parser.ReadCommandType(inputArray, commandList, 0, 0);
 
-            UIcloser.CloseUI(200);
+            UIdetector.CloseUI(200);
 
             Assert.Throws<InvalidSyntaxException>(action);
         }
@@ -110,7 +110,7 @@ namespace CodingBlocksAppTesting
             string invalidCondition = "baba";
             Action action = () => parser.ReadCondition(invalidCondition);
 
-            UIcloser.CloseUI(100);
+            UIdetector.CloseUI(100);
 
             Assert.Throws<InvalidSyntaxException>(action);
         }
