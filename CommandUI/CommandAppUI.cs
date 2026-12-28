@@ -17,6 +17,7 @@ namespace CommandUI
             InitializeComponent();
         }
 
+        // if there are any commands to execute or not
         private bool CheckCommandBox()
         {
             if (commandsBox.Text == "")
@@ -27,6 +28,15 @@ namespace CommandUI
             return true;
         }
 
+        /// <summary>
+        /// On run we do a couple things,
+        /// Execute the commands, if there are any
+        /// Show the textual output on the ui
+        /// Update the character on the ui
+        /// Draw lines representing the path the character walked
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void run_Click(object sender, EventArgs e)
         {
             if (!CheckCommandBox())
@@ -68,6 +78,7 @@ namespace CommandUI
             if (stringGrid.Count() == 0)
                 return;
 
+            Panel PrevGrid = Grid;
             this.Controls.Remove(Grid); //removes previous grid
             Grid = new Panel();
 
@@ -108,9 +119,22 @@ namespace CommandUI
                         character.Grid.SetSafeWalkingSpot(j, i);
                         character.Grid.SetFinish(new Point(j, i));
                     }
-                    else
+                    else if (Char.ToUpper(c) == '+')
                     {
                         Box.BackColor = Color.Red;
+                    }
+                    else
+                    {
+                        try
+                        {
+                            throw new InvalidSyntaxException($"Character {c} is not a valid character. Please ensure your file only contains:\n'+' for bad\n'X' for finish\n'O' for safe");
+                        }
+                        catch(InvalidSyntaxException) 
+                        {
+                            Grid = PrevGrid;
+                            this.Controls.Add(Grid);
+                            return;
+                        }
                     }
                     Box.Size = new Size(BoxWidth, BoxWidth);
                     Box.Location = new Point(j * BoxWidth, i * BoxWidth);
