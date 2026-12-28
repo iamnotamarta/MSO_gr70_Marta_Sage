@@ -17,7 +17,8 @@ namespace CodingBlocksAppTesting
         {
             TurnCommand command = new TurnCommand(turnLeft);
 
-            Character character = new Character(new Point(0,0), Facing.east);
+            // Mock for Character so we don't run into any issues when the character is turned
+            var character = Substitute.For<Character>(new Point(0, 0), Facing.east);
 
             Assert.Equal(result, command.Execute(character));
         }
@@ -27,14 +28,11 @@ namespace CodingBlocksAppTesting
         [Fact]
         public void MoveCommandExecute()
         {
-            // Mock for Grid
-            var grid = Substitute.For<Grid>(3,3);
-            grid.CheckWalkingSpot(new Point(1, 0)).Returns(true);
-            grid.CheckWalkingSpot(new Point(2, 0)).Returns(true);
-
             MoveCommand command = new MoveCommand(2);
 
-            Character character = new Character(new Point(0, 0), Facing.east, grid);
+            // mock for Character so we don't run into problems when the character is moved
+            // also means we don't run into issues with the grid
+            var character = Substitute.For<Character>(new Point(0, 0), Facing.east);
 
             Assert.Equal("Move 2", command.Execute(character));
         }

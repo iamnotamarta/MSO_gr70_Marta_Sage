@@ -10,107 +10,30 @@ namespace CodingBlocksApp
             List<Command> commands = new List<Command>();
             int index = 0;
 
-            while (index < list.Count)
+            try
             {
-                string[] words = list[index].Split(' ');
-
-                try
+                // Go trough all written commands
+                while (index < list.Count)
                 {
-                    switch (words[0])
+                    string[] words = list[index].Split(' ');
+
+                    // Convert the strings to a Command
+                    Command command = ReadCommandType(words, list, index, 0);
+
+                    // Make sure the index is still correct after parsing the commands in a command with nesting
+                    if (command is BaseRepeat repeat)
                     {
-                        case "Move": { commands.Add(new MoveCommand(int.Parse(words[1]))); } break;
-                        case "Turn":
-                            {
-                                if (words[1] == "left")
-                                {
-                                    commands.Add(new TurnCommand(true));
-                                }
-                                else
-                                {
-                                    commands.Add(new TurnCommand(false));
-                                }
-                            }
-                            break;
-                        case "Repeat":
-                            {
-                                RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]), []);
-
-                                InterpretRepeat(repeat, list, index, 4);
-
-                                index += repeat.Length();
-
-                                commands.Add(repeat);
-                            }
-                            break;
-                        case "RepeatUntil":
-                            {
-                                RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ReadCondition(words[1]), []);
-
-                                InterpretRepeat(repeatUntil, list, index, 4);
-
-                                index += repeatUntil.Length();
-
-                                commands.Add(repeatUntil);
-                            }
-                            break;
-                        default:
-                            {
-                                //instead of crashing the program like so: throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!"); we will just show a message like this:
-                                //MessageBox.Show("Command \"" + words[0] + "\" could not be recognized!", "Command not recognised");
-                                // sage: However throwing and catching is still better so :D
-                                try
-                                {
-                                    string msg = $"Command {words[0]} could not be recognised!";
-                                    throw new InvalidSyntaxException(msg);
-                                }
-                                catch (InvalidSyntaxException) { }
-                            }
-                            break;
+                        index += repeat.Length();
                     }
+
+                    commands.Add(command);
+
+                    index++;
                 }
-                catch (IndexOutOfRangeException ex)
-                {
-                    try
-                    {
-                        string msg = $"Invalid command syntax: {string.Join(" ", words)}";
-                        if (words[0] == "Move")
-                            msg += "\nUse 'Move n' with n representing an integer";
-                        else if (words[0] == "Turn")
-                            msg += "\nUse 'Turn left' or 'Turn right'";
-                        else if (words[0] == "Repeat")
-                            msg += "\nUse 'Repeat n times' with n representing an integer";
-                        throw new InvalidSyntaxException(msg);
-                    }
-                    catch (InvalidSyntaxException) { }
-                }
-                catch (FormatException) 
-                {
-                    try 
-                    {
-                        var isNumeric = int.TryParse(words[1], out _);
-                        string msg = $"Invalid command syntax: {string.Join(" ", words)}";
-                        if (!isNumeric)
-                            msg += $"\n{words[1]} is not an integer";
-                        if (words[0] == "Move")
-                            msg += "\nUse 'Move n' with n representing an integer";
-                        else if (words[0] == "Turn")
-                            msg += "\nUse 'Turn left' or 'Turn right'";
-                        else if (words[0] == "Repeat")
-                            msg += "\nUse 'Repeat n times' with n representing an integer";
-                        throw new InvalidSyntaxException(msg);
-                    }
-                    catch (InvalidSyntaxException) { }
-                }
-                catch(OverflowException)
-                {
-                    try
-                    {
-                        string msg = $"The number: {words[1]} is too big to parse, the maximum is {Int32.MaxValue}";
-                        throw new CommandTooBigException(msg);
-                    }
-                    catch (CommandTooBigException) { }
-                }
-                index++;
+            }
+            catch (Exception ex)
+            {
+                ParsingException(ex);
             }
 
             return commands;
@@ -120,112 +43,33 @@ namespace CodingBlocksApp
         {
             int index = startingIndex + 1;
 
-            while (index < list.Count && list[index].Length - depth >= list[index].Trim(' ').Length)
+            try
             {
 
-                string[] words = list[index].Trim(' ').Split(' ');
-
-                try
+                while (index < list.Count && list[index].Length - depth >= list[index].Trim(' ').Length)
                 {
-                    switch (words[0])
+                    string[] words = list[index].Trim(' ').Split(' ');
+
+                    Command cmd = ReadCommandType(words, list, index, depth);
+
+                    if (command is BaseRepeat repeat)
                     {
-                        case "Move": { command.Add(new MoveCommand(int.Parse(words[1]))); } break;
-                        case "Turn":
-                            {
-                                if (words[1] == "left")
-                                {
-                                    command.Add(new TurnCommand(true));
-                                }
-                                else
-                                {
-                                    command.Add(new TurnCommand(false));
-                                }
-                            }
-                            break;
-                        case "Repeat":
-                            {
-                                RepeatCommand repeat = new RepeatCommand(int.Parse(words[1]), []);
-
-                                InterpretRepeat(repeat, list, index, depth + 4);
-
-                                index += repeat.Length();
-
-                                command.Add(repeat);
-                            }
-                            break;
-                        case "RepeatUntil":
-                            {
-                                RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ReadCondition(words[1]), []);
-
-                                InterpretRepeat(repeatUntil, list, index, depth + 4);
-
-                                index += repeatUntil.Length();
-
-                                command.Add(repeatUntil);
-                            }
-                            break;
-                        default:
-                            {
-                                //instead of crashing the program like so: throw new NotSupportedException("Command \"" + words[0] + "\" could not be recognized!"); we will just show a message like this:
-                                //MessageBox.Show("Command \"" + words[0] + "\" could not be recognized!", "Command not recognised");
-                                // sage: However throwing and catching is still better so :D
-                                try
-                                {
-                                    string msg = $"Command {words[0]} could not be recognised!";
-                                    throw new InvalidSyntaxException(msg);
-                                }
-                                catch (InvalidSyntaxException) { }
-                            }
-                            break;
+                        index += repeat.Length();
                     }
+
+                    command.Add(cmd);
+
+                    index++;
                 }
-                catch (IndexOutOfRangeException ex)
-                {
-                    try
-                    {
-                        string msg = $"Invalid command syntax: {string.Join(" ", words)}";
-                        if (words[0] == "Move")
-                            msg += "\nUse 'Move n' with n representing an integer";
-                        else if (words[0] == "Turn")
-                            msg += "\nUse 'Turn left' or 'Turn right'";
-                        else if (words[0] == "Repeat")
-                            msg += "\nUse 'Repeat n times' with n representing an integer";
-                        throw new InvalidSyntaxException(msg);
-                    }
-                    catch (InvalidSyntaxException) { }
-                }
-                catch (FormatException ex)
-                {
-                    try
-                    {
-                        var isNumeric = int.TryParse(words[1], out _);
-                        string msg = $"Invalid command syntax: {string.Join(" ", words)}";
-                        if (!isNumeric)
-                            msg += $"\n{words[1]} is not an integer";
-                        if (words[0] == "Move")
-                            msg += "\nUse 'Move n' with n representing an integer";
-                        else if (words[0] == "Turn")
-                            msg += "\nUse 'Turn left' or 'Turn right'";
-                        else if (words[0] == "Repeat")
-                            msg += "\nUse 'Repeat n times' with n representing an integer";
-                        throw new InvalidSyntaxException(msg);
-                    }
-                    catch (InvalidSyntaxException) { }
-                }
-                catch (OverflowException)
-                {
-                    try
-                    {
-                        string msg = $"The number: {words[1]} is too big to parse, the maximum is {Int32.MaxValue}";
-                        throw new CommandTooBigException(msg);
-                    }
-                    catch (CommandTooBigException) { }
-                }
-                index++;
+            }
+            catch (Exception ex)
+            {
+                ParsingException(ex);
             }
         }
+       
 
-        private ConditionType ReadCondition (string s)
+        public ConditionType ReadCondition (string s)
         {
             switch (s)
             {
@@ -233,11 +77,87 @@ namespace CodingBlocksApp
                 case "WallAhead": return ConditionType.WallAhead; break;
                 default:
                     {
-                        MessageBox.Show("Condition \"" + s + "\" could not be recognized!", "Command not recognised");
-                        return ConditionType.GridEdge;
+                        throw new InvalidSyntaxException("Condition \"" + s + "\" could not be recognized!");
                     } break;
             }
         }
 
+        public Command ReadCommandType (string[] input, List<string> code, int index, int depth)
+        {
+            switch (input[0])
+            {
+                case "Move":
+                    {
+                        bool validNumber = int.TryParse(input[1], out int steps);
+                        if (!validNumber)
+                        {
+                            throw new InvalidSyntaxException("\nUse 'Move n' with n representing an integer");
+                        }
+                        return new MoveCommand(steps);
+                    }
+                case "Turn":
+                    {
+                        bool turnLeft;
+                        if (input[1] == "left")
+                            turnLeft = true;
+                        else if (input[1] == "right")
+                            turnLeft = false;
+                        else
+                        {
+                            throw new InvalidSyntaxException("\nUse 'Turn left' or 'Turn right'");
+                        }
+
+                        return new TurnCommand(turnLeft);
+                    }
+                case "Repeat":
+                    {
+                        bool validNumber = int.TryParse(input[1], out int amount);
+                        if (!validNumber)
+                        {
+                            throw new InvalidSyntaxException("\nUse 'Repeat n times' with n representing an integer");
+                        }
+                        RepeatCommand repeat = new RepeatCommand(amount, []);
+
+                        InterpretRepeat(repeat, code, index, depth + 4);
+
+                        return repeat;
+                    }
+                case "RepeatUntil":
+                    {
+                        RepeatUntilCommand repeatUntil = new RepeatUntilCommand(ReadCondition(input[1]), []);
+
+                        InterpretRepeat(repeatUntil, code, index, depth + 4);
+
+                        return repeatUntil;
+                    }
+                default:
+                    {
+                        throw new InvalidSyntaxException($"Command {input[0]} could not be recognised!");
+                    }
+            }
+
+        }
+
+        public void ParsingException(Exception e)
+        {
+            if (e is IndexOutOfRangeException)
+            {
+                try
+                {
+                    string msg = $"Please add arguments to commands";
+                    throw new InvalidSyntaxException(msg);
+                }
+                catch (InvalidSyntaxException) { }
+            }
+            else if (e is OverflowException)
+            {
+                try
+                {
+                    string msg = $"make sure numbers don't exceed the integer maximum, the maximum is {Int32.MaxValue}";
+                    throw new InvalidSyntaxException(msg);
+                }
+                catch (InvalidSyntaxException) { }
+            }
+        }
     }
 }
