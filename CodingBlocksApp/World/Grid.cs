@@ -52,15 +52,13 @@
         /// <returns></returns>
         public virtual bool CheckWalkingSpot(Point pos)
         {
-            bool CanWalk = false;
             try
             {
                 if (ValidateBounds(pos))
-                    throw new OutOfGridException($"Can't walk there mate! {pos}\nDont leave the grid ;)"); //Out of grid bounds
-                CanWalk = CanWalkThere[pos.X, pos.Y];
-                if (!CanWalk)
-                    throw new InvalidGridPositionException($"Can't walk there mate! {pos}\nThe red squares can not be walked on ;)"); //bad square
-                return CanWalk;
+                    throw new OutOfGridException($"Can't walk there mate! {pos}\nDon't leave the grid ;)");
+                if (InWall(pos))
+                    throw new InvalidGridPositionException($"Can't walk there mate! {pos}\nThe red squares cannot be walked on ;)");
+                return true;
             }
             catch (OutOfGridException)
             {
