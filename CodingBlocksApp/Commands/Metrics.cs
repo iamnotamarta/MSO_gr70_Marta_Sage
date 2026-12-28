@@ -11,14 +11,19 @@ namespace CodingBlocksApp.Commands
             int repeats = GetNumRepeats(commands);
             int nesting = GetMaxNesting(commands);
 
-            string output = "Number of commands: " + lines + Environment.NewLine
-                + "Number of repeats: " + repeats + Environment.NewLine
-                + "Max nesting: " + nesting + Environment.NewLine;
+            string output = 
+                $"Num of commands: {lines}" + Environment.NewLine +
+                $"Num of repeats: {repeats}" + Environment.NewLine +
+                $"Max nesting: {nesting}";
 
             return output;
         }
 
-           
+        /// <summary>
+        /// Returns the total number of commands in a list of commands
+        /// </summary>
+        /// <param name="commands"></param>
+        /// <returns></returns>        
         public int GetNumCommands(List<Command> commands)
         {
             int num = 0;
@@ -38,6 +43,11 @@ namespace CodingBlocksApp.Commands
             return num;
         }
 
+        /// <summary>
+        /// Gets the number of repeats in a list of commands
+        /// </summary>
+        /// <param name="commands"></param>
+        /// <returns></returns>
         public int GetNumRepeats(List<Command> commands)
         {
             int num = 0;
@@ -53,6 +63,11 @@ namespace CodingBlocksApp.Commands
             return num;
         }
 
+        /// <summary>
+        /// Returns the highest amount of nesting
+        /// </summary>
+        /// <param name="commands"></param>
+        /// <returns></returns>
         public int GetMaxNesting(List<Command> commands)
         {
             int num = 0;
