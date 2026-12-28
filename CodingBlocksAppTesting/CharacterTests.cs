@@ -48,5 +48,61 @@ namespace CodingBlocksAppTesting
             // Check that character has not moved from starting position
             Assert.Equal(startingPosition, character.Position);
         }
+
+
+
+        // test a left and right turn for each orientation
+        [Theory]
+        [InlineData(Facing.north, Facing.west)]
+        [InlineData(Facing.west, Facing.south)]
+        [InlineData(Facing.south, Facing.east)]
+        [InlineData(Facing.east, Facing.north)]
+        public void TurnLeft_Test(Facing orientation, Facing expected)
+        {
+            Character character = new Character(new Point(0, 0), orientation);
+
+            character.Turn(true);
+
+            Assert.Equal(expected, character.Orientation);
+        }
+        [Theory]
+        [InlineData(Facing.north, Facing.east)]
+        [InlineData(Facing.east, Facing.south)]
+        [InlineData(Facing.south, Facing.west)]
+        [InlineData(Facing.west, Facing.north)]
+        public void TurnRight_Test(Facing orientation, Facing expected)
+        {
+            Character character = new Character(new Point(0, 0), orientation);
+
+            character.Turn(false);
+
+            Assert.Equal(expected, character.Orientation);
+        }
+
+        // CanCommand test for turn
+        [Theory]
+        [InlineData(Facing.north, true)]
+        [InlineData(Facing.north, false)]
+        [InlineData(Facing.east, true)]
+        [InlineData(Facing.east, false)]
+        [InlineData(Facing.south, true)]
+        [InlineData(Facing.south, false)]
+        [InlineData(Facing.west, true)]
+        [InlineData(Facing.west, false)]
+        public void Turn_CanCommand_Test(Facing orientation, bool turnLeft)
+        {
+            Character character = new Character(new Point(0, 0), orientation);
+
+            // https://stackoverflow.com/questions/5508050/how-to-get-a-property-value-based-on-the-name
+            character.GetType().GetProperty(nameof(Character.CanCommand)).SetValue(character, false);
+
+            character.Turn(turnLeft);
+
+            // check if orientation hasnt changed
+            Assert.Equal(orientation, character.Orientation);
+        }
+
+
+
     }
 }
